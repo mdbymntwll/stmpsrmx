@@ -43,9 +43,19 @@ function inspect(svg){
  const art=Array.from(outer.querySelectorAll('g')).find(n=>n.getAttribute('transform')==='translate(44 68)');
  const native=art?.firstElementChild;
  if(!native||native.getAttribute('transform')!=='scale(0.1)')throw Error('Native art group not found');
- const blocks=classify(Array.from(native.children),(view[2]-88)*10);
+ const children=Array.from(native.children),blocks=classify(children,(view[2]-88)*10);
+ const shapes=[];let cursor=0;
+ for(const b of blocks){
+  const n=children[cursor++];let shape={fill:b.fill};
+  if(b.fill==='squiggle'){const p=children[cursor++];shape={...shape,ink:n.getAttribute('fill'),d:p.getAttribute('d'),stroke:p.getAttribute('stroke'),sw:num(p,'stroke-width')}}
+  else if(b.fill==='lines'||b.fill==='hatch'){shape={...shape,d:n.getAttribute('d'),stroke:n.getAttribute('stroke'),sw:num(n,'stroke-width')};cursor++}
+  else if(b.fill==='dots'){shape={...shape,ink:n.getAttribute('fill'),dots:Array.from(n.children).map(p=>({x:num(p,'cx'),y:num(p,'cy'),r:num(p,'r')}))};cursor++}
+  else if(b.fill==='solid')shape.ink=n.getAttribute('fill');
+  else shape.stroke=n.getAttribute('stroke');
+  shapes.push(shape);
+ }
  outer.removeAttribute('transform');el.setAttribute('width',String(view[2]));el.setAttribute('height','300');
- return {width:view[2],height:300,angle:Number(m[1]),blocks,unrotated:new XMLSerializer().serializeToString(el)};
+ return {width:view[2],height:300,angle:Number(m[1]),blocks,shapes,unrotated:new XMLSerializer().serializeToString(el)};
 }
 const api={classify,inspect};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SolitonStamp=api;
 })(globalThis);
