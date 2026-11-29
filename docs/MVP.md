@@ -1,5 +1,5 @@
 # Soliton / Genesis 0505 — MVP 0.1
-Status: Source Study 003; browser preview, not a finished MVP. Artist MNTWLL; development Burv. Independent of Art Blocks.
+Status: Source Study 005; browser preview, not a finished MVP. Artist MNTWLL; development Burv. Independent of Art Blocks.
 
 ## Intent
 Explore how individual identity persists through chaos, stagnation and transformation. The original squiggle is the persistent signal; the six regions form a changing environment. Genesis is Stamp 505, but all claimed Stamp IDs should be supported.
@@ -44,3 +44,6 @@ Original art loads unchanged in comparison mode. Authentic geometry remains reco
 Minting, wallet permissions, on-chain state changes, fees, marketplaces, hosted image storage and galleries. Testnet only for future contract experimentation. Upstream code license inspection and live source verification remain blockers, not completed tasks.
 
 Source: https://stamps.abx.io/llms.txt (user-provided official documentation). Artwork CC0; Stamp contracts LGPL-3.0; Stamp Echo MIT; trademark rights reserved. Credit: after ABX Stamps by Art Blocks. No endorsement implied.
+
+## Study 005 revision (supersedes previous gradient knob)
+Three rotary controls: Darkness (50), Speed (35), Flow (35). Replace tonal Gradient with Original ink / Custom two-color gradient / Spectrum. Apply colors to native ink geometry and signal stroke, not a full-image tint. Preserve original lucky ink by default. The original signal path remains recognizable with a contrast halo for colored strokes. Effect target selects all blocks or one block. ID-only URLs autoplay except reduced-motion preference; saved snapshots start paused. Speed zero freezes phase; Flow controls wave amplitude, with fading residual motion. Verify traveling waves on Stamp #5, block 1, and custom color export/share on a real device. Previous four-knob requirements are superseded by this revision. No blockchain writes.
