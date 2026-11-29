@@ -1,26 +1,33 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soliton / Source Study 006</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soliton / Source Study 007</title>
 <style>
 :root{color-scheme:dark;--ink:#e8e7df;--muted:#a2a29d;--accent:#8998ff}*{box-sizing:border-box}body{margin:0;background:#141414;color:var(--ink);font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}main{max-width:850px;margin:auto;padding:24px}header,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:.18em;margin:0}small,.muted{color:var(--muted)}header{border-bottom:1px solid #444;padding-bottom:16px}.bar{justify-content:flex-start;margin:18px 0}input,button{font:inherit;color:inherit;background:#242424;border:1px solid #666;border-radius:3px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input[type=number]{width:110px}#status{min-height:2.5em;color:#aab5ff}#stage{position:relative;display:grid;place-items:center;min-height:280px;background:#222;border:1px solid #454545;overflow:hidden;padding:20px}#stage img{display:block;max-width:100%;max-height:68vh;object-fit:contain}#picture{position:relative;overflow:hidden;line-height:0;max-width:100%;display:none}#wash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}#empty{text-align:center;color:#b9b9b3;padding:30px}#knobs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.control{background:#1d1d1d;border:1px solid #414141;padding:12px 6px;text-align:center}.dial{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;background:radial-gradient(circle,#343434 55%,#222 58%,#6d6d6d 60%,#262626 63%);position:relative;touch-action:none;cursor:ns-resize}.dial::after{content:'';position:absolute;top:7px;left:calc(50% - 2px);width:4px;height:15px;background:var(--accent);border-radius:3px;transform-origin:2px 28px;transform:rotate(var(--angle,-135deg))}.control label{font-size:11px;letter-spacing:.05em}.control output{display:block;color:var(--accent);font-size:19px}.control input{width:100%;padding:0;accent-color:var(--accent)}.actions{justify-content:flex-start}a{color:var(--accent)}footer{margin-top:22px;border-top:1px solid #444;padding-top:14px;font-size:12px}#file{max-width:100%;font-size:12px}@media(max-width:520px){main{padding:14px}#knobs{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}#stage{padding:10px}}
 
 #stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:68vh;object-fit:contain}#picture.selecting{cursor:crosshair;touch-action:none}#selection{position:absolute;border:2px solid #8998ff;pointer-events:none;box-shadow:0 0 0 1px #141414}#stamp{width:110px}select{font:inherit;color:inherit;background:#242424;border:1px solid #666;padding:8px}button[aria-pressed=true]{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
 #palette{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px;border:1px solid #414141;background:#1d1d1d;margin:14px 0}#palette label{display:flex;align-items:center;gap:6px}#palette input[type=color]{padding:2px;width:48px;height:36px}#swatch{height:12px;min-width:90px;flex:1;border:1px solid #777;border-radius:2px}#motionState{color:var(--accent);font-size:12px}#paletteNote{width:100%;color:var(--muted);font-size:12px}
 #knobs{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}#palette{margin-top:6px}#target{max-width:100%}#targetNote{margin:4px 0 10px}.control[hidden]{display:none}#status{overflow-wrap:anywhere}#stage canvas{background:#FFFDF9}#exportNote{font-size:12px;color:var(--muted)}button:disabled,input:disabled,select:disabled{opacity:.5}#knobs .dial{touch-action:none}
+ 
+:root{--accent:#b3c2ff;--ink:#f1f0e9;--muted:#b1b1a9}body{background:#121212}main{max-width:1320px;padding:24px 32px}header{padding-bottom:20px}h1{font-size:30px;letter-spacing:.26em;font-weight:500}header small{font-size:10px;letter-spacing:.12em}#workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.85fr);gap:24px;align-items:start}#preview{min-width:0;position:sticky;top:12px}#stage{min-height:380px;background:radial-gradient(ellipse at center,#323232,#1e1e1e);border-color:#383838;border-radius:8px;padding:20px}#stage canvas{max-height:65vh;cursor:crosshair}#picture{box-shadow:0 12px 28px #0005}#editor{min-width:0;background:#191919;border:1px solid #373737;border-radius:8px;padding:18px}.sectionTitle{font-size:10px;letter-spacing:.18em;color:var(--muted);margin:0 0 10px;font-weight:600}.section{padding:16px 0;border-top:1px solid #383838}.section:first-child{border-top:0;padding-top:0}#blockMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}#blockMap button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:64px;padding:8px;font-size:10px;letter-spacing:.02em;border-color:#444;background:#252525;min-width:0}#blockMap button[aria-pressed=true]{border-color:var(--accent);background:#303647}#blockMap button span{font-size:12px;text-transform:capitalize}#blockMap button small{font-size:9px}.compact{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.compact button{font-size:12px;padding:8px 10px}#target{flex:1}#targetNote,#motionState{font-size:11px;margin:8px 0}#knobs{margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.control{border-color:#393939;border-radius:5px;background:#202020}.dial{width:60px;height:60px}.dial::after{transform-origin:2px 23px;height:12px}.control output{font-size:15px}.control label{font-size:10px}.control input{max-width:100%}#palette{padding:10px;gap:9px;margin:10px 0;border-color:#383838;border-radius:5px}#paletteNote{font-size:10px}#presetButtons{display:flex;flex-wrap:wrap;gap:6px}#presetButtons button{font-size:11px;padding:7px 9px}#random{background:#d7d9e1;color:#181818;border-color:#d7d9e1;font-weight:600}#savePreset,#applySaved,#deleteSaved{font-size:11px}#presetName{min-width:0;flex:1;width:100px;font-size:12px}#savedPresets{width:100%;font-size:12px;margin:7px 0}#status{min-height:0;font-size:11px;color:var(--muted);margin:8px 0}#mode{font-size:10px;margin:8px 0;letter-spacing:.04em}#exports{margin-top:12px}#exports button{flex:1;white-space:nowrap}#export{background:#eae9e2;color:#141414;border-color:#eae9e2}details{font-size:11px;color:var(--muted);margin:14px 0}summary{cursor:pointer}#preview:fullscreen{background:#171717;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}#preview:fullscreen #stage{width:100%;border:0;background:none;flex:1;min-height:0}#preview:fullscreen #stage canvas{max-height:80vh}#preview:fullscreen #status,#preview:fullscreen #mode,#preview:fullscreen #exports,#preview:fullscreen #exportNote{display:none}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:800px){main{padding:16px}#workspace{grid-template-columns:1fr;gap:16px}#preview{position:static}#stage{min-height:240px;padding:12px}#stage canvas{max-height:55vh}#editor{padding:12px}}@media(max-width:390px){#knobs{grid-template-columns:repeat(2,minmax(0,1fr))}#exports button{flex:1 1 40%}#stage{min-height:200px}}
 </style></head>
-<body><main><header><div><h1>SOLITON</h1><small>AN INSTRUMENT FOR PERSISTENCE</small></div><small>SOURCE STUDY / 006</small></header>
+<body><main><header><div><h1>SOLITON</h1><small>AN INSTRUMENT FOR PERSISTENCE</small></div><small>SOURCE STUDY / 007</small></header>
 <form id="loadForm" class="bar"><label for="stamp">STAMP ID</label><input id="stamp" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="78" value="505" required><button id="loadButton" type="submit">Load from ABX</button><a id="official" href="https://stamps.abx.io/stamps/505" target="_blank" rel="noopener noreferrer">Original ↗</a></form>
-<p id="status" role="status" aria-live="polite">Waiting for artwork.</p>
+<div id="workspace"><section id="preview" aria-label="Artwork preview"><p class="sectionTitle">01 / ARTWORK</p><p id="status" role="status" aria-live="polite">Waiting for artwork.</p>
 <div id="stage"><div id="empty">NO ARTWORK LOADED<br><small>Enter an authentic ABX Stamp number.</small></div><div id="picture"><canvas id="art" aria-label="Animated original Stamp artwork"></canvas></div></div>
 <p id="mode" class="muted" role="status">MODE: NO SOURCE</p>
-<div class="bar"><label for="target">EDIT BLOCK</label><select id="target" disabled><option value="all">All six blocks</option></select></div>
+<div class="compact" id="transport"><button id="original" aria-pressed="false">View original</button><button id="pause" aria-pressed="false">Pause</button><button id="fullscreen">Fullscreen</button></div>
+<p id="motionState" role="status"></p>
+<div class="compact" id="exports"><button id="export">Save PNG</button><button id="gif">Save GIF</button><button id="share">Share</button></div>
+<p id="exportNote">PNG: full artwork. GIF: approximately 3 seconds, 12 fps, up to 480 px, 256 colors.</p></section>
+<section id="editor" aria-label="Composition editor"><div class="section"><p class="sectionTitle">02 / BLOCK SELECTOR</p><div id="blockMap" aria-label="Select individual blocks"></div><div class="compact"><label for="target">Edit</label><select id="target" disabled><option value="all">All six blocks</option></select><button id="lock" aria-pressed="false">Lock</button></div>
 <p id="targetNote" class="muted">Each block remembers its own settings. All edits affect only the control you change.</p>
-<div id="knobs"></div><p id="motionState" role="status"></p>
+</div><div class="section"><p class="sectionTitle">03 / PARAMETERS</p><div id="knobs"></div>
 <div id="palette"><label for="colorMode">INK / COLOR</label><select id="colorMode"><option value="mixed" disabled>Mixed</option><option value="original">Original ink</option><option value="custom">Custom gradient</option><option value="spectrum">Spectrum</option></select><label for="colorA">Start <input type="color" id="colorA" value="#4058ff"></label><label for="colorB">End <input type="color" id="colorB" value="#ff7043"></label><div id="swatch" aria-hidden="true"></div><div id="paletteNote">Color travels along the squiggle's original path.</div></div>
-<div class="actions"><button id="original" aria-pressed="false">View original</button><button id="pause" aria-pressed="false">Pause</button><button id="reset">Reset selected</button><button id="export">Save PNG</button><button id="gif">Save GIF</button><button id="share">Copy share link</button></div>
-<p id="exportNote">PNG: full artwork. GIF: approximately 3 seconds, 12 fps, up to 480 px, 256-color palette, repeating playback (remix view). No image uploads.</p>
+<div class="compact"><button id="reset">Reset selected</button><button id="undo">Undo</button></div></div>
+<div class="section"><p class="sectionTitle">04 / COMPOSITION</p><div id="presetButtons"></div><div class="compact" style="margin-top:10px"><button id="random">Randomize</button><small>Presets and randomize respect locks and selected scope.</small></div></div>
+<div class="section"><p class="sectionTitle">05 / MY PRESETS</p><div class="compact"><input id="presetName" maxlength="40" placeholder="Name composition" aria-label="Preset name"><button id="savePreset">Save preset</button></div><select id="savedPresets" aria-label="Saved compositions"><option value="">No saved presets</option></select><div class="compact"><button id="applySaved">Apply preset</button><button id="deleteSaved">Delete</button></div><small>Saved on this device, for this Stamp.</small></div></section></div>
 <details><summary>Source / block data</summary><pre id="data" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 <footer>Independent experiment by MNTWLL / Burv · after <a href="https://stamps.abx.io/" target="_blank" rel="noopener noreferrer">ABX Stamps by Art Blocks</a>. Not affiliated with or endorsed by Art Blocks. All edits and exports happen locally. No wallet or transactions.</footer></main>
-<script src="source.js?v=6"></script><script src="stamp-layout.js?v=6"></script><script src="chain-layout.js?v=6"></script><script src="block-state.js?v=6"></script><script src="gif-export.js?v=6"></script>
+<script src="source.js?v=7"></script><script src="stamp-layout.js?v=7"></script><script src="chain-layout.js?v=7"></script><script src="block-state.js?v=7"></script><script src="gif-export.js?v=7"></script><script src="presets.js?v=7"></script>
 <script>
 
 'use strict';
@@ -28,7 +35,17 @@ const $=id=>document.getElementById(id), S=SolitonState, canvas=$('art'), ctx=ca
 const paper='#FFFDF9', spectrum=['#ff365c','#ff9c28','#f9dc52','#39cc88','#36a8ff','#7751ff','#eb55ca'];
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mod=(v,n)=>((v%n)+n)%n;
 let blocks=S.create(), phases=Array(6).fill(0), memory=Array(6).fill(0), native=null, chain=null, stampId=null, target='all', original=false, paused=reduced(), ready=false, busy=false, last=performance.now(), serial=0,pending=null,dirty=true;
-const ui={};
+const ui={}, P=SolitonPresets;
+let locks=Array(6).fill(false), history=[], library=[];
+function storageKey(suffix){return S.localKey(stampId)+':'+suffix}
+function readExtra(id,suffix,fallback){try{return JSON.parse(localStorage.getItem(S.localKey(id)+':'+suffix))??fallback}catch{return fallback}}
+function writeExtra(suffix,data){if(stampId===null)return;try{localStorage.setItem(storageKey(suffix),JSON.stringify(data))}catch{status('Browser storage unavailable; changes are in this session only.')}}
+function remember(){history.push({blocks:blocks.map(b=>({...b})),phases:[...phases],memory:[...memory]});if(history.length>30)history.shift()}
+function selectTarget(value){if(!native||busy)return;target=value;$('target').value=value;sync()}
+function applyComposition(name){if(!native||busy)return;remember();blocks=P.apply(blocks,native.blocks,locks,name,target).map(S.sanitize);original=false;persist();sync();status(name+' applied · locked blocks retained')}
+function updateLibrary(){const list=$('savedPresets'),selected=list.value;list.replaceChildren(new Option(library.length?'Choose saved preset':'No saved presets',''));library.forEach((p,i)=>list.add(new Option(p.name,String(i))));if(Array.from(list.options).some(o=>o.value===selected))list.value=selected}
+for(const name of P.names){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>applyComposition(name);$('presetButtons').append(b)}
+
 function persist(){if(stampId===null||!native)return;try{localStorage.setItem(S.localKey(stampId),JSON.stringify(blocks))}catch{}}
 function saved(id){try{return JSON.parse(localStorage.getItem(S.localKey(id))||'null')}catch{return null}}
 function edit(k,v){if(busy||!native)return;blocks=S.edit(blocks,target,k,v);persist();sync()}
@@ -51,7 +68,7 @@ function sync(){
  for(const [k,u] of Object.entries(ui)){
   const v=S.value(blocks,target,k);u.slider.value=v??S.defaults[k];u.out.textContent=v===null?'MIXED':String(v)+(k==='rotation'?'°':'');
   u.dial.style.setProperty('--angle',(-135+270*((v??S.defaults[k])-u.min)/(u.max-u.min))+'deg');
-  u.el.hidden=(k==='rotation'&&!kinds.some(f=>f==='lines'||f==='hatch'))||(k==='noise'&&!kinds.includes('solid'));
+  u.el.hidden=(k==='darkness'&&kinds.every(f=>f==='squiggle'))||(k==='speed'&&kinds.every(f=>f==='outline'))||(k==='flow'&&kinds.every(f=>f==='solid'||f==='outline'))||(k==='rotation'&&!kinds.some(f=>f==='lines'||f==='hatch'))||(k==='noise'&&!kinds.includes('solid'));
   u.slider.disabled=busy||!native;
  }
  const mode=S.value(blocks,target,'mode'),a=S.value(blocks,target,'a'),b=S.value(blocks,target,'b');
@@ -63,10 +80,20 @@ function sync(){
  $('pause').textContent=paused?'Play':'Pause';$('pause').setAttribute('aria-pressed',String(paused));$('original').textContent=original?'View Soliton':'View original';$('original').setAttribute('aria-pressed',String(original));
  for(const id of ['target','reset','gif','share'])$(id).disabled=busy||!native;
  for(const id of ['export','original','pause'])$(id).disabled=busy||!ready;
- $('loadButton').disabled=$('stamp').disabled=busy;dirty=true;
+ $('loadButton').disabled=$('stamp').disabled=busy;
+ const locked=target==='all'?locks.every(Boolean):locks[+target];
+ $('lock').textContent=target==='all'?(locked?'Unlock all':'Lock all'):(locked?'Unlock':'Lock');
+ $('lock').setAttribute('aria-pressed',String(locked));
+ for(const id of ['lock','random','savePreset','savedPresets','presetName'])$(id).disabled=busy||!native;
+ $('undo').disabled=busy||!native||!history.length;
+ $('applySaved').disabled=$('deleteSaved').disabled=busy||!native||$('savedPresets').value==='';
+ $('fullscreen').disabled=!ready||!$('preview').requestFullscreen;
+ for(const b of $('presetButtons').children)b.disabled=busy||!native;
+ for(const b of $('blockMap').children){const i=+b.dataset.index;b.setAttribute('aria-pressed',String(target===String(i)));b.disabled=busy||!native;b.querySelector('small').textContent=locks[i]?'LOCKED':'EDIT '+String(i+1).padStart(2,'0')}
+ dirty=true;
 }
 function status(s){$('status').textContent=s}
-function clearPicture(){ready=false;native=null;chain=null;stampId=null;target='all';blocks=S.create();phases=Array(6).fill(0);memory=Array(6).fill(0);$('target').replaceChildren(new Option('All six blocks','all'));$('mode').textContent='MODE: NO SOURCE';$('data').textContent='';$('picture').style.display='none';$('empty').style.display='block';sync()}
+function clearPicture(){locks=Array(6).fill(false);history=[];library=[];updateLibrary();$('blockMap').replaceChildren();ready=false;native=null;chain=null;stampId=null;target='all';blocks=S.create();phases=Array(6).fill(0);memory=Array(6).fill(0);$('target').replaceChildren(new Option('All six blocks','all'));$('mode').textContent='MODE: NO SOURCE';$('data').textContent='';$('picture').style.display='none';$('empty').style.display='block';sync()}
 async function image(svg){const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));try{const im=new Image();im.src=url;await im.decode();return im}finally{URL.revokeObjectURL(url)}}
 function prepare(layout){
  for(const s of layout.shapes){
@@ -93,11 +120,11 @@ async function load(raw,preset=null){
   sc.drawImage(im,0,0,source.width,source.height);native=layout;
   if(native){flat.width=canvas.width;flat.height=canvas.height;fc.drawImage(flatImage,0,0,flat.width,flat.height)}
   stampId=id;ready=true;original=!!preset?.original;paused=preset?.paused??reduced();
-  blocks=S.create(preset?.blocks??saved(id));phases=preset?.phases??Array(6).fill(0);memory=preset?.memory??Array(6).fill(0);
+  blocks=S.create(preset?.blocks??saved(id));const l=readExtra(id,'locks',[]);locks=Array.from({length:6},(_,i)=>l?.[i]===true);const lib=readExtra(id,'presets',[]);library=Array.isArray(lib)?lib.filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.blocks)&&p.blocks.length===6).slice(0,30):[];updateLibrary();phases=preset?.phases??Array(6).fill(0);memory=preset?.memory??Array(6).fill(0);
   target=native&&/^[0-5]$/.test(preset?.target||'')?preset.target:'all';
   $('picture').style.display='block';$('empty').style.display='none';canvas.setAttribute('aria-label','ABX Stamp #'+id);
   if(native){
-   native.blocks.forEach((b,i)=>$('target').add(new Option('Block '+(i+1)+' / '+b.fill,String(i))));$('target').value=target;
+   native.blocks.forEach((b,i)=>{$('target').add(new Option('Block '+(i+1)+' / '+b.fill,String(i)));const btn=document.createElement('button');btn.type='button';btn.dataset.index=i;const label=document.createElement('span');label.textContent=b.fill;const meta=document.createElement('small');btn.append(label,meta);btn.onclick=()=>selectTarget(String(i));btn.setAttribute('aria-label','Edit block '+(i+1)+', '+b.fill);$('blockMap').append(btn)});$('target').value=target;
    $('mode').textContent='MODE: NATIVE SVG / 6 BLOCKS · CHAIN NOT YET VERIFIED';$('data').textContent=JSON.stringify(native.blocks,null,2);status('Stamp #'+id+' · '+result.via+' · native blocks loaded');
   }else{$('mode').textContent='MODE: ORIGINAL ONLY / NATIVE SVG PARSE FAILED';$('data').textContent=parseError;status('Original loaded, but native effects unavailable: '+parseError)}
   sync();
@@ -111,13 +138,26 @@ async function load(raw,preset=null){
  finally{if(pending===ac)pending=null}
 }
 $('loadForm').onsubmit=e=>{e.preventDefault();load($('stamp').value)};
-$('target').onchange=()=>{target=$('target').value;sync()};
+$('target').onchange=()=>selectTarget($('target').value);
+ $('lock').onclick=()=>{if(!native||busy)return;locks=P.toggle(locks,target);writeExtra('locks',locks);sync()};
+ $('random').onclick=()=>applyComposition('Randomize');
+ $('undo').onclick=()=>{const prev=history.pop();if(!prev||busy)return;({blocks,phases,memory}=prev);persist();sync();status('Previous composition restored')};
+ $('savedPresets').onchange=sync;
+ $('savePreset').onclick=()=>{if(!native||busy)return;const name=$('presetName').value.trim();if(!name){status('Enter a preset name.');$('presetName').focus();return}if(library.length>=30&&!library.some(p=>p.name===name)){status('Maximum 30 presets per Stamp. Delete one first.');return}if(library.some(p=>p.name===name)){status('Name already exists. Choose a new name.');return}library.push({name,blocks:blocks.map(b=>({...b}))});writeExtra('presets',library);updateLibrary();$('savedPresets').value=String(library.length-1);$('presetName').value='';sync();status('Preset saved: '+name)};
+ $('applySaved').onclick=()=>{const p=library[+$('savedPresets').value];if(!p||!native||busy)return;remember();const next=S.create(p.blocks);blocks=blocks.map((b,i)=>locks[i]||(target!=='all'&&target!==String(i))?b:next[i]);original=false;persist();sync();status('Preset applied: '+p.name)};
+ $('deleteSaved').onclick=()=>{const i=+$('savedPresets').value;if(!library[i]||busy)return;library.splice(i,1);writeExtra('presets',library);$('savedPresets').value='';updateLibrary();sync()};
+ $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('preview').requestFullscreen()}catch(e){status('Fullscreen unavailable: '+e.message)}};
+ document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
+ canvas.addEventListener('click',e=>{if(!native||busy)return;const r=canvas.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*native.width-native.width/2,dy=(e.clientY-r.top)/r.height*native.height-native.height/2,a=-native.angle*Math.PI/180;
+ const x=(dx*Math.cos(a)-dy*Math.sin(a)+native.width/2-44)*10,y=(dx*Math.sin(a)+dy*Math.cos(a)+native.height/2-68)*10;
+ const i=native.blocks.findIndex(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);if(i>=0)selectTarget(String(i))});
+
 $('colorMode').onchange=()=>edit('mode',$('colorMode').value);
 $('colorA').oninput=()=>edit('a',$('colorA').value);
 $('colorB').oninput=()=>edit('b',$('colorB').value);
 $('original').onclick=()=>{original=!original;sync()};
 $('pause').onclick=()=>{paused=!paused;sync()};
-$('reset').onclick=()=>{blocks=blocks.map((b,i)=>{if(target==='all'||target===String(i)){phases[i]=0;memory[i]=0;return {...S.defaults}}return b});persist();sync()};
+$('reset').onclick=()=>{remember();blocks=blocks.map((b,i)=>{if(target==='all'||target===String(i)){phases[i]=0;memory[i]=0;return {...S.defaults}}return b});persist();sync()};
 function stops(s){return s.mode==='spectrum'?spectrum:[s.a,s.b]}
 function rgb(hex){const n=parseInt(hex.slice(1),16);return [n>>16&255,n>>8&255,n&255]}
 function mix(a,b,t){return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'}
