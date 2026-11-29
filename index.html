@@ -1,27 +1,28 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Soliton / Source Study 003</title>
+<title>Soliton / Source Study 004</title>
 <style>
 :root{color-scheme:dark;--ink:#e8e7df;--muted:#a2a29d;--accent:#8998ff}*{box-sizing:border-box}body{margin:0;background:#141414;color:var(--ink);font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}main{max-width:850px;margin:auto;padding:24px}header,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:.18em;margin:0}small,.muted{color:var(--muted)}header{border-bottom:1px solid #444;padding-bottom:16px}.bar{justify-content:flex-start;margin:18px 0}input,button{font:inherit;color:inherit;background:#242424;border:1px solid #666;border-radius:3px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input[type=number]{width:110px}#status{min-height:2.5em;color:#aab5ff}#stage{position:relative;display:grid;place-items:center;min-height:280px;background:#222;border:1px solid #454545;overflow:hidden;padding:20px}#stage img{display:block;max-width:100%;max-height:68vh;object-fit:contain}#picture{position:relative;overflow:hidden;line-height:0;max-width:100%;display:none}#wash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}#empty{text-align:center;color:#b9b9b3;padding:30px}#knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.control{background:#1d1d1d;border:1px solid #414141;padding:12px 6px;text-align:center}.dial{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;background:radial-gradient(circle,#343434 55%,#222 58%,#6d6d6d 60%,#262626 63%);position:relative;touch-action:none;cursor:ns-resize}.dial::after{content:'';position:absolute;top:7px;left:calc(50% - 2px);width:4px;height:15px;background:var(--accent);border-radius:3px;transform-origin:2px 28px;transform:rotate(var(--angle,-135deg))}.control label{font-size:11px;letter-spacing:.05em}.control output{display:block;color:var(--accent);font-size:19px}.control input{width:100%;padding:0;accent-color:var(--accent)}.actions{justify-content:flex-start}a{color:var(--accent)}footer{margin-top:22px;border-top:1px solid #444;padding-top:14px;font-size:12px}#file{max-width:100%;font-size:12px}@media(max-width:520px){main{padding:14px}#knobs{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}#stage{padding:10px}}
 
-#stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:68vh;object-fit:contain}#picture.selecting{cursor:crosshair;touch-action:none}#selection{position:absolute;border:2px solid #8998ff;pointer-events:none;box-shadow:0 0 0 1px #141414}#stamp{width:110px}button[aria-pressed=true]{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
+#stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:68vh;object-fit:contain}#picture.selecting{cursor:crosshair;touch-action:none}#selection{position:absolute;border:2px solid #8998ff;pointer-events:none;box-shadow:0 0 0 1px #141414}#stamp{width:110px}select{font:inherit;color:inherit;background:#242424;border:1px solid #666;padding:8px}button[aria-pressed=true]{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
 </style>
-<main><header><div><h1>SOLITON</h1><small>AN INSTRUMENT FOR PERSISTENCE</small></div><small>SOURCE STUDY / 003</small></header>
+<main><header><div><h1>SOLITON</h1><small>AN INSTRUMENT FOR PERSISTENCE</small></div><small>SOURCE STUDY / 004</small></header>
 <form id="loadForm" class="bar"><label for="stamp">STAMP ID</label><input id="stamp" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="78" value="505" required><button type="submit">Load from ABX</button><a id="official" href="https://stamps.abx.io/stamps/505" target="_blank" rel="noopener noreferrer">Original ↗</a></form>
 <label for="file">Local source fallback (official SVG or PNG)</label><input id="file" type="file" accept=".svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp"><p id="status" role="status" aria-live="polite">Waiting for artwork.</p>
 <div id="stage"><div id="empty">NO ARTWORK LOADED<br><small>Retrieve a Stamp or select its original image.</small></div><div id="picture"><canvas id="art" aria-label="Animated original Stamp artwork"></canvas><div id="selection" hidden></div></div></div>
 
-<div id="knobs"></div><div class="actions"><button id="original" aria-pressed="false">View original</button><button id="pause" aria-pressed="false">Pause</button><button id="reset">Reset</button><button id="protect" aria-pressed="false">Select protected signal</button><button id="clearProtect">Clear selection</button><button id="export">Export PNG</button><button id="share">Copy share link</button></div><p class="muted">Native Stamp SVGs animate within their original six blocks; the squiggle, print frame and gutters are preserved. For other images, use the manual signal selection. No wallet or transactions.</p><footer>Independent experiment by MNTWLL / Burv · after <a href="https://stamps.abx.io/" target="_blank" rel="noopener noreferrer">ABX Stamps by Art Blocks</a>. Not affiliated with or endorsed by Art Blocks. Local files remain in this browser.</footer></main>
-<script src="source.js"></script>
-<script src="stamp-layout.js"></script>
+<p id="mode" class="muted" role="status">MODE: NO SOURCE</p><div class="bar"><label for="target">EFFECT TARGET</label><select id="target" disabled><option value="all">All six blocks</option></select></div><details><summary>Source / block data</summary><pre id="data" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><div id="knobs"></div><div class="actions"><button id="original" aria-pressed="false">View original</button><button id="pause" aria-pressed="false">Pause</button><button id="reset">Reset</button><button id="protect" aria-pressed="false">Select protected signal</button><button id="clearProtect">Clear selection</button><button id="export">Export PNG</button><button id="share">Copy share link</button></div><p class="muted">Native mode transforms original vector paths and dots inside their own blocks. On-chain mode additionally verifies their geometry against Base. Local raster uploads are image-only. No wallet or transactions.</p><footer>Independent experiment by MNTWLL / Burv · after <a href="https://stamps.abx.io/" target="_blank" rel="noopener noreferrer">ABX Stamps by Art Blocks</a>. Not affiliated with or endorsed by Art Blocks. Local files remain in this browser.</footer></main>
+<script src="source.js?v=4"></script>
+<script src="stamp-layout.js?v=4"></script>
+<script src="chain-layout.js?v=4"></script>
 <script>
 
 'use strict';
 const $=id=>document.getElementById(id), defaults={darkness:50,gradient:25,speed:30,flow:25}, state={...defaults};
 const canvas=$('art'), ctx=canvas.getContext('2d'), source=document.createElement('canvas'), sc=source.getContext('2d');
 const flat=document.createElement('canvas'), fc=flat.getContext('2d');
-let native=null;
+let native=null, chain=null, target="all", parseError="";
 let original=false, paused=matchMedia('(prefers-reduced-motion: reduce)').matches, time=0, last=performance.now(), serial=0, pending=null, ready=false, stampId=null, protect=null, selecting=false, dragStart=null, dirty=true, memory=0;
 const ui={};
 for(const [key,value] of Object.entries(defaults)){
@@ -34,15 +35,15 @@ function sync(){
  $('pause').textContent=paused?'Play':'Pause';$('pause').setAttribute('aria-pressed',String(paused));$('original').textContent=original?'View Soliton':'View original';$('original').setAttribute('aria-pressed',String(original));
  $('protect').setAttribute('aria-pressed',String(selecting));$('protect').textContent=selecting?'Drag over signal…':'Select protected signal';$('picture').classList.toggle('selecting',selecting);
  for(const id of ['export','original','protect','clearProtect'])$(id).disabled=!ready;
- $('share').disabled=!ready||stampId===null; $('protect').disabled=!ready||!!native; $('clearProtect').disabled=!ready||!!native; dirty=true;
+ $('share').disabled=!ready||stampId===null; $('protect').disabled=!ready||!!native||stampId!==null; $('clearProtect').disabled=!ready||!!native||stampId!==null; dirty=true;
 }
 function status(s){$('status').textContent=s}
-function clearPicture(){native=null;ready=false;stampId=null;protect=null;selecting=false;dragStart=null;$('picture').style.display='none';$('empty').style.display='block';$('selection').hidden=true;sync()}
+function clearPicture(){native=null;chain=null;target='all';parseError='';$('target').replaceChildren(new Option('All six blocks','all'));$('target').disabled=true;$('mode').textContent='MODE: NO SOURCE';$('data').textContent='';ready=false;stampId=null;protect=null;selecting=false;dragStart=null;$('picture').style.display='none';$('empty').style.display='block';$('selection').hidden=true;sync()}
 async function show(blob,label,ticket,id=null){
  const url=URL.createObjectURL(blob),img=new Image();
  try{img.src=url;await img.decode();if(ticket!==serial)return;
   let layout=null, flatImage=null;
-  if(blob.type==='image/svg+xml'){try{layout=SolitonStamp.inspect(await blob.text());const flatURL=URL.createObjectURL(new Blob([layout.unrotated],{type:'image/svg+xml'}));try{flatImage=new Image();flatImage.src=flatURL;await flatImage.decode()}finally{URL.revokeObjectURL(flatURL)}}catch{layout=null;flatImage=null}}
+  if(blob.type==='image/svg+xml'){try{layout=SolitonStamp.inspect(await blob.text());const flatURL=URL.createObjectURL(new Blob([layout.unrotated],{type:'image/svg+xml'}));try{flatImage=new Image();flatImage.src=flatURL;await flatImage.decode()}finally{URL.revokeObjectURL(flatURL)}}catch(e){parseError=e.message;layout=null;flatImage=null}}
   if(ticket!==serial)return;
   const w=layout?.width||img.naturalWidth||1,h=layout?.height||img.naturalHeight||1,scale=1600/Math.max(w,h);
   canvas.width=source.width=Math.max(1,Math.round(w*scale));canvas.height=source.height=Math.max(1,Math.round(h*scale));
@@ -50,7 +51,16 @@ async function show(blob,label,ticket,id=null){
   native=layout;if(native){flat.width=source.width;flat.height=source.height;fc.drawImage(flatImage,0,0,flat.width,flat.height)}
   ready=true;stampId=id;time=0;memory=0;original=false;protect=null;selecting=false;
   $('picture').style.display='block';$('empty').style.display='none';canvas.setAttribute('aria-label',label);
-  status(label+(native?' · six native blocks mapped · signal protected':' · image mode · manual signal protection'));sync();return true;
+  if(native){
+   native.shapes.forEach((s,i)=>{$('target').add(new Option('Block '+(i+1)+' / '+s.fill,String(i)))});
+   $('target').disabled=false;
+   $('mode').textContent='MODE: NATIVE SVG / 6 BLOCKS · CHAIN NOT YET VERIFIED';
+   $('data').textContent=JSON.stringify(native.blocks,null,2);
+  }else{
+   $('mode').textContent=id===null?'MODE: IMAGE ONLY / NO BLOCK DATA':'MODE: ORIGINAL ONLY / NATIVE SVG PARSE FAILED';
+   $('data').textContent=parseError||'No native SVG geometry available.';
+  }
+  status(label+(native?' · six native blocks mapped':id===null?' · local image only':' · original shown; effects disabled until native data can be read'));sync();return true;
  }finally{URL.revokeObjectURL(url)}
 }
 async function load(raw,preset=null){
@@ -62,7 +72,18 @@ async function load(raw,preset=null){
   if(ticket!==serial)return;
   await show(new Blob([result.svg],{type:'image/svg+xml'}),'ABX Stamp #'+id+' · '+result.via,ticket,id);
   if(ticket!==serial)return;
-  if(preset){Object.assign(state,preset.settings);protect=preset.protect;time=preset.time;memory=preset.memory;original=preset.original;paused=true;sync()}
+  if(preset){Object.assign(state,preset.settings);protect=preset.protect;time=preset.time;memory=preset.memory;original=preset.original;paused=true;target=native&&/^[0-5]$/.test(preset.target)?preset.target:'all';$('target').value=target;sync()}
+  if(native){
+   try{
+    const data=await SolitonChain.read(id,(native.width-88)*10,{signal:ac.signal,onStatus:s=>{if(ticket===serial)status(s)}});
+    if(ticket!==serial)return;
+    if(!SolitonChain.matches(native.blocks,data.blocks))throw Error('On-chain layout does not match original SVG');
+    chain=data;native.blocks=data.blocks;
+    $('mode').textContent='MODE: ON-CHAIN VERIFIED / 6 BLOCKS';
+    $('data').textContent=JSON.stringify({stamp:id,seed:chain.seed,rpc:chain.rpc,blocks:chain.blocks},null,2);
+    status('Stamp #'+id+' · Base seed and layout verified against SVG');dirty=true;
+   }catch(e){if(ticket===serial){$('mode').textContent='MODE: NATIVE SVG / CHAIN VERIFICATION FAILED';status('SVG block effects available; Base verification failed: '+e.message)}}
+  }
  }catch(e){if(ticket===serial)status('Could not retrieve #'+id+'. '+e.message+'. Download the original SVG and select it locally.')}
  finally{if(pending===ac)pending=null}
 }
@@ -76,6 +97,7 @@ $('file').addEventListener('change',async e=>{
   await show(blob,'Local source: '+f.name,ticket);
  }catch(e){if(ticket===serial)status('Could not load file: '+e.message)}
 });
+$('target').onchange=()=>{target=$('target').value;dirty=true};
 $('original').onclick=()=>{original=!original;sync()};
 $('pause').onclick=()=>{paused=!paused;sync()};
 $('reset').onclick=()=>{Object.assign(state,defaults);time=0;memory=0;original=false;sync()};
@@ -91,7 +113,7 @@ canvas.addEventListener('pointerup',e=>{if(!dragStart)return;const r=rect(dragSt
 canvas.addEventListener('pointercancel',()=>{dragStart=null;$('selection').hidden=true});
 function render(){
  if(!ready)return;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.drawImage(source,0,0);
- if(original||selecting)return;
+ if(original||selecting||(!native&&stampId!==null))return;
  if(native){renderNative();return}
  const amplitude=(state.flow/100)*h*.065+memory*h*.012;
  // Sample existing pixels only. No generated replacement geometry.
@@ -115,41 +137,50 @@ function render(){
 function renderNative(){
  const w=canvas.width,h=canvas.height,sx=w/native.width,sy=h/native.height;
  ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);ctx.rotate(native.angle*Math.PI/180);ctx.translate(-w/2,-h/2);ctx.drawImage(flat,0,0);
- const darkness=(state.darkness-50)/50;
+ ctx.scale(sx/10,sy/10);ctx.translate(440,680);
+ const darkness=(state.darkness-50)/50, flow=state.flow/100;
  for(const [i,b] of native.blocks.entries()){
-  if(b.fill==='squiggle')continue;
-  const x=Math.round((44+b.x/10)*sx),y=Math.round((68+b.y/10)*sy),bw=Math.round(b.w/10*sx),bh=Math.round(b.h/10*sy);
-  if(bw<2||bh<2)continue;
+  if(target!=='all'&&target!==String(i))continue;
+  const shape=native.shapes[i],{x,y,w:bw,h:bh}=b,phase=time*1.7+i*.9;
   ctx.save();ctx.beginPath();ctx.rect(x,y,bw,bh);ctx.clip();
+  const amp=(flow*.12+memory*.025)*bh, wave=(px,py)=>amp*Math.sin((px-x)/bw*Math.PI*2+phase+(py-y)/bh*.7);
   const patterned=['lines','hatch','dots'].includes(b.fill);
-  // Keep the original keyline intact by warping only its interior.
-  if(patterned){
-   const margin=Math.max(2,Math.ceil(.8*sx)),lx=x+margin,ly=y+margin,lw=bw-2*margin,lh=bh-2*margin;
-   if(lw>2&&lh>2){
-    ctx.save();ctx.beginPath();ctx.rect(lx,ly,lw,lh);ctx.clip();
-    const amplitude=(state.flow/100*.15+memory*.035)*lh,step=Math.max(2,Math.ceil(lw/70)),phase=time*1.7+i*.9;
-    for(let j=0;j<lw;j+=step){
-     const sw=Math.min(step,lw-j),u=j/lw;
-     const freq=b.fill==='dots'?2.5:b.fill==='hatch'?1.6:1;
-     const shift=Math.round(amplitude*Math.sin(u*Math.PI*2*freq+phase));
-     if(shift>0){ctx.drawImage(flat,lx+j,ly,sw,lh-shift,lx+j,ly+shift,sw,lh-shift);ctx.drawImage(flat,lx+j,ly,sw,1,lx+j,ly,sw,shift)}
-     else if(shift<0){const d=-shift;ctx.drawImage(flat,lx+j,ly+d,sw,lh-d,lx+j,ly,sw,lh-d);ctx.drawImage(flat,lx+j,ly+lh-1,sw,1,lx+j,ly+lh-d,sw,d)}
+  if(patterned&&amp>.05){
+   // Work from original vector coordinates, not pixels; leave the original outer keyline.
+   ctx.save();ctx.beginPath();ctx.rect(x+14,y+14,bw-28,bh-28);ctx.clip();
+   ctx.fillStyle='#FFFDF9';ctx.fillRect(x,y,bw,bh);
+   if(b.fill==='dots'){
+    ctx.fillStyle=shape.ink;ctx.beginPath();
+    for(const p of shape.dots){const yy=p.y+wave(p.x,p.y)*.65;ctx.moveTo(p.x+p.r,yy);ctx.arc(p.x,yy,p.r,0,Math.PI*2)}
+    ctx.fill();
+   }else{
+    ctx.strokeStyle=shape.stroke;ctx.lineWidth=shape.sw;ctx.beginPath();
+    // Original generated paths consist of absolute M/H or M/L line segments.
+    const segments=shape.d.matchAll(/M(\d+) (\d+)(?:H(\d+)|L(\d+) (\d+))/g);
+    for(const m of segments){const x0=+m[1],y0=+m[2],x1=+(m[3]??m[4]),y1=m[3]===undefined?+m[5]:y0;
+     for(let j=0;j<=24;j++){const t=j/24,px=x0+(x1-x0)*t,py=y0+(y1-y0)*t;const yy=py+wave(px,py);if(j===0)ctx.moveTo(px,yy);else ctx.lineTo(px,yy)}
     }
-    ctx.restore();
+    ctx.stroke();
    }
+   ctx.restore();
+  }
+  if(b.fill==='squiggle'){
+   if(flow>0){
+    // Translate the unchanged official path as a unit; preserve its ink and contrast.
+    ctx.fillStyle=shape.ink;ctx.fillRect(x,y,bw,bh);
+    ctx.save();ctx.translate(0,Math.min(bh*.065,30)*flow*Math.sin(phase));ctx.strokeStyle=shape.stroke;ctx.lineWidth=shape.sw;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(new Path2D(shape.d));ctx.restore();
+   }
+   ctx.restore();continue;
   }
   if(darkness!==0){const a=Math.abs(darkness)*(b.fill==='outline'?.28:.55);ctx.fillStyle=darkness>0?'rgba(0,0,0,'+a+')':'rgba(255,253,249,'+a+')';ctx.fillRect(x,y,bw,bh)}
   if(state.gradient>0){
-   const c=.5+.34*Math.sin(time*.8+i*.73),a=state.gradient/100*(b.fill==='outline'?.18:.42);
-   const g=ctx.createLinearGradient(x,y,b.fill==='hatch'?x+bw:x,y+bh);
-   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(Math.max(0,c-.15),'rgba(255,255,255,0)');g.addColorStop(c,'rgba(255,253,249,'+a+')');g.addColorStop(Math.min(1,c+.18),'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');
-   ctx.fillStyle=g;ctx.fillRect(x,y,bw,bh);
+   const c=.5+.34*Math.sin(time*.8+i*.73),a=state.gradient/100*(b.fill==='outline'?.18:.42),g=ctx.createLinearGradient(x,y,b.fill==='hatch'?x+bw:x,y+bh);
+   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(Math.max(0,c-.15),'rgba(255,255,255,0)');g.addColorStop(c,'rgba(255,253,249,'+a+')');g.addColorStop(Math.min(1,c+.18),'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x,y,bw,bh);
   }
   ctx.restore();
  }
  ctx.restore();
 }
-
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!paused&&state.speed>0&&!original&&!selecting){
@@ -161,6 +192,7 @@ $('export').onclick=()=>{if(!ready)return;render();try{canvas.toBlob(blob=>{if(!
 function shareURL(){
  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('stamp',stampId);
  for(const [k,v] of Object.entries(state))url.searchParams.set(k,String(v));url.searchParams.set('t',time.toFixed(3));url.searchParams.set('m',memory.toFixed(5));if(original)url.searchParams.set('original','1');
+ if(target!=='all')url.searchParams.set('target',target);
  if(protect)url.searchParams.set('signal',protect.map(n=>n.toFixed(4)).join(','));
  return url.toString()
 }
@@ -170,7 +202,7 @@ function initialPreset(){
  if(!raw)return null;let id;try{id=SolitonSource.normalizeId(raw)}catch{return null}
  const settings={...defaults};for(const k of Object.keys(settings)){if(q.has(k)){const v=Number(q.get(k));if(Number.isFinite(v))settings[k]=Math.round(clamp(v,0,100))}}
  let p=null;if(q.has('signal')){const v=q.get('signal').split(',').map(Number);if(v.length===4&&v.every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&v[2]>0&&v[3]>0&&v[0]+v[2]<=1.0002&&v[1]+v[3]<=1.0002)p=v}
- const t=Number(q.get('t'));return {id,settings,protect:p,time:Number.isFinite(t)?clamp(t,0,1e7):0,memory:clamp(Number(q.get('m'))||0,0,1),original:q.get('original')==='1'}
+ const t=Number(q.get('t'));return {id,settings,protect:p,time:Number.isFinite(t)?clamp(t,0,1e7):0,memory:clamp(Number(q.get('m'))||0,0,1),original:q.get('original')==='1',target:q.get('target')||'all'}
 }
 sync();requestAnimationFrame(frame);const preset=initialPreset();load(preset?.id||'505',preset);
 
