@@ -22,8 +22,8 @@
 <p id="targetNote" class="muted">Each block remembers its own settings. All edits affect only the control you change.</p>
 </div><div class="section"><p class="sectionTitle">03 / PARAMETERS</p><div id="knobs"></div>
 <div id="palette"><label for="colorMode">INK / COLOR</label><select id="colorMode"><option value="mixed" disabled>Mixed</option><option value="original">Original ink</option><option value="custom">Custom gradient</option><option value="spectrum">Spectrum</option></select><label for="colorA">Start <input type="color" id="colorA" value="#4058ff"></label><label for="colorB">End <input type="color" id="colorB" value="#ff7043"></label><div id="swatch" aria-hidden="true"></div><div id="paletteNote">Color travels along the squiggle's original path.</div></div>
-<div class="compact"><button id="reset">Reset selected</button><button id="undo">Undo</button></div></div>
-<div class="section"><p class="sectionTitle">04 / COMPOSITION</p><div id="presetButtons"></div><div class="compact" style="margin-top:10px"><button id="random">Randomize</button><small>Presets and randomize respect locks and selected scope.</small></div></div>
+<div class="compact"><button id="reset">Reset selected</button><button id="undo">Undo composition</button></div></div>
+<div class="section"><p class="sectionTitle">04 / COMPOSITION</p><div id="presetButtons"></div><div class="compact" style="margin-top:10px"><button id="random">Randomize</button><small>Presets and randomize respect locks and selected scope. Direct edits remain available.</small></div></div>
 <div class="section"><p class="sectionTitle">05 / MY PRESETS</p><div class="compact"><input id="presetName" maxlength="40" placeholder="Name composition" aria-label="Preset name"><button id="savePreset">Save preset</button></div><select id="savedPresets" aria-label="Saved compositions"><option value="">No saved presets</option></select><div class="compact"><button id="applySaved">Apply preset</button><button id="deleteSaved">Delete</button></div><small>Saved on this device, for this Stamp.</small></div></section></div>
 <details><summary>Source / block data</summary><pre id="data" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 <footer>Independent experiment by MNTWLL / Burv · after <a href="https://stamps.abx.io/" target="_blank" rel="noopener noreferrer">ABX Stamps by Art Blocks</a>. Not affiliated with or endorsed by Art Blocks. All edits and exports happen locally. No wallet or transactions.</footer></main>
@@ -40,9 +40,9 @@ let locks=Array(6).fill(false), history=[], library=[];
 function storageKey(suffix){return S.localKey(stampId)+':'+suffix}
 function readExtra(id,suffix,fallback){try{return JSON.parse(localStorage.getItem(S.localKey(id)+':'+suffix))??fallback}catch{return fallback}}
 function writeExtra(suffix,data){if(stampId===null)return;try{localStorage.setItem(storageKey(suffix),JSON.stringify(data))}catch{status('Browser storage unavailable; changes are in this session only.')}}
-function remember(){history.push({blocks:blocks.map(b=>({...b})),phases:[...phases],memory:[...memory]});if(history.length>30)history.shift()}
+function remember(){history.push({blocks:blocks.map(b=>({...b})),phases:[...phases],memory:[...memory],original});if(history.length>30)history.shift()}
 function selectTarget(value){if(!native||busy)return;target=value;$('target').value=value;sync()}
-function applyComposition(name){if(!native||busy)return;remember();blocks=P.apply(blocks,native.blocks,locks,name,target).map(S.sanitize);original=false;persist();sync();status(name+' applied · locked blocks retained')}
+function applyComposition(name){if(!native||busy)return;remember();const next=P.apply(blocks,native.blocks,locks,name,target);next.forEach((b,i)=>{if(b!==blocks[i]){phases[i]=0;memory[i]=0}});blocks=next.map(S.sanitize);original=false;persist();sync();status(name+' applied · locked blocks retained')}
 function updateLibrary(){const list=$('savedPresets'),selected=list.value;list.replaceChildren(new Option(library.length?'Choose saved preset':'No saved presets',''));library.forEach((p,i)=>list.add(new Option(p.name,String(i))));if(Array.from(list.options).some(o=>o.value===selected))list.value=selected}
 for(const name of P.names){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>applyComposition(name);$('presetButtons').append(b)}
 
@@ -124,7 +124,7 @@ async function load(raw,preset=null){
   target=native&&/^[0-5]$/.test(preset?.target||'')?preset.target:'all';
   $('picture').style.display='block';$('empty').style.display='none';canvas.setAttribute('aria-label','ABX Stamp #'+id);
   if(native){
-   native.blocks.forEach((b,i)=>{$('target').add(new Option('Block '+(i+1)+' / '+b.fill,String(i)));const btn=document.createElement('button');btn.type='button';btn.dataset.index=i;const label=document.createElement('span');label.textContent=b.fill;const meta=document.createElement('small');btn.append(label,meta);btn.onclick=()=>selectTarget(String(i));btn.setAttribute('aria-label','Edit block '+(i+1)+', '+b.fill);$('blockMap').append(btn)});$('target').value=target;
+   native.blocks.forEach((b,i)=>{$('target').add(new Option('Block '+(i+1)+' / '+b.fill,String(i)));const btn=document.createElement('button');btn.type='button';btn.dataset.index=i;btn.style.gridColumn=String(Math.floor(i/2)+1);btn.style.gridRow=String(i%2+1);const label=document.createElement('span');label.textContent=b.fill;const meta=document.createElement('small');btn.append(label,meta);btn.onclick=()=>selectTarget(String(i));btn.setAttribute('aria-label','Edit block '+(i+1)+', '+b.fill);$('blockMap').append(btn)});$('target').value=target;
    $('mode').textContent='MODE: NATIVE SVG / 6 BLOCKS · CHAIN NOT YET VERIFIED';$('data').textContent=JSON.stringify(native.blocks,null,2);status('Stamp #'+id+' · '+result.via+' · native blocks loaded');
   }else{$('mode').textContent='MODE: ORIGINAL ONLY / NATIVE SVG PARSE FAILED';$('data').textContent=parseError;status('Original loaded, but native effects unavailable: '+parseError)}
   sync();
@@ -141,11 +141,11 @@ $('loadForm').onsubmit=e=>{e.preventDefault();load($('stamp').value)};
 $('target').onchange=()=>selectTarget($('target').value);
  $('lock').onclick=()=>{if(!native||busy)return;locks=P.toggle(locks,target);writeExtra('locks',locks);sync()};
  $('random').onclick=()=>applyComposition('Randomize');
- $('undo').onclick=()=>{const prev=history.pop();if(!prev||busy)return;({blocks,phases,memory}=prev);persist();sync();status('Previous composition restored')};
+ $('undo').onclick=()=>{const prev=history.pop();if(!prev||busy)return;({blocks,phases,memory,original}=prev);persist();sync();status('Previous composition restored')};
  $('savedPresets').onchange=sync;
  $('savePreset').onclick=()=>{if(!native||busy)return;const name=$('presetName').value.trim();if(!name){status('Enter a preset name.');$('presetName').focus();return}if(library.length>=30&&!library.some(p=>p.name===name)){status('Maximum 30 presets per Stamp. Delete one first.');return}if(library.some(p=>p.name===name)){status('Name already exists. Choose a new name.');return}library.push({name,blocks:blocks.map(b=>({...b}))});writeExtra('presets',library);updateLibrary();$('savedPresets').value=String(library.length-1);$('presetName').value='';sync();status('Preset saved: '+name)};
- $('applySaved').onclick=()=>{const p=library[+$('savedPresets').value];if(!p||!native||busy)return;remember();const next=S.create(p.blocks);blocks=blocks.map((b,i)=>locks[i]||(target!=='all'&&target!==String(i))?b:next[i]);original=false;persist();sync();status('Preset applied: '+p.name)};
- $('deleteSaved').onclick=()=>{const i=+$('savedPresets').value;if(!library[i]||busy)return;library.splice(i,1);writeExtra('presets',library);$('savedPresets').value='';updateLibrary();sync()};
+ $('applySaved').onclick=()=>{if($('savedPresets').value==='')return;const p=library[+$('savedPresets').value];if(!p||!native||busy)return;remember();const next=S.create(p.blocks);blocks=blocks.map((b,i)=>{if(locks[i]||(target!=='all'&&target!==String(i)))return b;phases[i]=0;memory[i]=0;return next[i]});original=false;persist();sync();status('Preset applied: '+p.name)};
+ $('deleteSaved').onclick=()=>{if($('savedPresets').value==='')return;const i=+$('savedPresets').value;if(!library[i]||busy)return;library.splice(i,1);writeExtra('presets',library);$('savedPresets').value='';updateLibrary();sync()};
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('preview').requestFullscreen()}catch(e){status('Fullscreen unavailable: '+e.message)}};
  document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
  canvas.addEventListener('click',e=>{if(!native||busy)return;const r=canvas.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*native.width-native.width/2,dy=(e.clientY-r.top)/r.height*native.height-native.height/2,a=-native.angle*Math.PI/180;
