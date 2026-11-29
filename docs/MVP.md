@@ -1,5 +1,5 @@
 # Soliton / Genesis 0505 — MVP 0.1
-Status: source integration study. Artist MNTWLL; development Burv. Independent of Art Blocks.
+Status: Source Study 002; browser preview, not a finished MVP. Artist MNTWLL; development Burv. Independent of Art Blocks.
 
 ## Intent
 Explore how individual identity persists through chaos, stagnation and transformation. The original squiggle is the persistent signal; the six regions form a changing environment. Genesis is Stamp 505, but all claimed Stamp IDs should be supported.
@@ -26,10 +26,11 @@ Renderer stampSvg(collection,id) returns bytes; seedOf(collection,id) returns se
 
 ## Milestones
 - [x] Source-first specification and whole-image prototype
+- [x] Implement direct read-only ERC-721 tokenURI fallback through Base RPC
 - [ ] Verify actual 505 SVG and metadata response; test multiple IDs including tall and lucky variants
 - [ ] Retrieve official generator and validate against upstream test vectors; inspect exact SVG geometry
 - [ ] Implement six clipped regions, fill-specific animation and protected squiggle
-- [ ] Add environmental memory, export, share settings
+- [x] Add initial session-local flow residue, PNG export, share URL settings and manual signal protection (implemented, browser tests pending)
 - [ ] Browser test desktop/mobile, keyboard, reduced motion, invalid IDs, network errors, local files; target smooth 30 FPS or better
 - [ ] Public deployment after tests
 - [ ] Optional future ABX testnet edition with PostParams; no mainnet writes in MVP
