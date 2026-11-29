@@ -1,5 +1,5 @@
 # Soliton / Genesis 0505 — MVP 0.1
-Status: Source Study 006; browser preview, not a finished MVP. Artist MNTWLL; development Burv. Independent of Art Blocks.
+Status: v0.1.0 beta candidate on main; live smoke test pending, not a finished MVP. Artist MNTWLL; development Burv. Independent of Art Blocks.
 
 ## Intent
 Explore how individual identity persists through chaos, stagnation and transformation. The original squiggle is the persistent signal; the six regions form a changing environment. Genesis is Stamp 505, but all claimed Stamp IDs should be supported.
@@ -50,3 +50,6 @@ Three rotary controls: Darkness (50), Speed (35), Flow (35). Replace tonal Gradi
 
 ## Study 006 revision (supersedes image upload and shared global settings)
 Six persistent settings objects per Stamp ID; localStorage when available; share URLs include all six configurations, phases and residual state. Target selection only selects which settings are edited, never hides or clears previous effects. All-block edits update one field at a time; selected reset only affects selected blocks. Lines and hatch rotate and carry traveling waves. Dots transition into a dark outward-moving starfield, solid ink gets adjustable animated noise, squiggle gradient travels along original path arc length without replacing its geometry. Original ink and custom/spectrum palette remain. Remove raster/SVG uploads and manual protection. Entry by authentic Stamp ID only. Save PNG and browser-local GIF (approximately three seconds, 480 px max, 36 frames, 256-color palette; repeat not necessarily seamless). Test settings retention across target changes and reloads, line rotation, starfield motion, noise, signal gradient, PNG/GIF and share links on mobile. Live RPC/browser verification remains pending; no on-chain writes.
+
+## Beta scope (supersedes earlier roadmap)
+See [BETA.md](BETA.md). 007 studio, curated and local presets, randomize/locks, periodic pattern clocks, numeric/color easing, grouped undo/redo, configurable PNG/GIF export and synchronized loops are implemented. Public beta requires a live smoke test. MP4, gallery, social features and ABX collectible editions remain deferred; community demand determines their priority.
