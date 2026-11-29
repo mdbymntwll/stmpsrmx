@@ -17,7 +17,7 @@
 <div id="knobs"></div><p id="motionState" role="status"></p>
 <div id="palette"><label for="colorMode">INK / COLOR</label><select id="colorMode"><option value="mixed" disabled>Mixed</option><option value="original">Original ink</option><option value="custom">Custom gradient</option><option value="spectrum">Spectrum</option></select><label for="colorA">Start <input type="color" id="colorA" value="#4058ff"></label><label for="colorB">End <input type="color" id="colorB" value="#ff7043"></label><div id="swatch" aria-hidden="true"></div><div id="paletteNote">Color travels along the squiggle's original path.</div></div>
 <div class="actions"><button id="original" aria-pressed="false">View original</button><button id="pause" aria-pressed="false">Pause</button><button id="reset">Reset selected</button><button id="export">Save PNG</button><button id="gif">Save GIF</button><button id="share">Copy share link</button></div>
-<p id="exportNote">PNG: full artwork. GIF: 3 seconds, 12 fps, up to 480 px, 256-color palette, repeating playback. No image uploads.</p>
+<p id="exportNote">PNG: full artwork. GIF: approximately 3 seconds, 12 fps, up to 480 px, 256-color palette, repeating playback (remix view). No image uploads.</p>
 <details><summary>Source / block data</summary><pre id="data" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 <footer>Independent experiment by MNTWLL / Burv · after <a href="https://stamps.abx.io/" target="_blank" rel="noopener noreferrer">ABX Stamps by Art Blocks</a>. Not affiliated with or endorsed by Art Blocks. All edits and exports happen locally. No wallet or transactions.</footer></main>
 <script src="source.js?v=6"></script><script src="stamp-layout.js?v=6"></script><script src="chain-layout.js?v=6"></script><script src="block-state.js?v=6"></script><script src="gif-export.js?v=6"></script>
@@ -184,7 +184,7 @@ function drawDots(c,b,sh,s,phase,i){
  const {x,y,w,h}=b,flow=s.flow/100;
  if(!flow&&s.mode==='original')return;
  c.save();c.beginPath();c.rect(x+14,y+14,w-28,h-28);c.clip();
- c.fillStyle=flow?'#090d17':paper;c.fillRect(x,y,w,h);
+ c.fillStyle=flow?mix(rgb(paper),rgb('#090d17'),Math.min(1,flow*3)):paper;c.fillRect(x,y,w,h);
  if(!flow){
   c.fillStyle=ink(c,b,s,sh.ink);c.beginPath();for(const p of sh.dots){c.moveTo(p.x+p.r,p.y);c.arc(p.x,p.y,p.r,0,Math.PI*2)}c.fill();
  }else{
@@ -192,9 +192,9 @@ function drawDots(c,b,sh,s,phase,i){
   for(const [j,p] of sh.dots.entries()){
    const dx=(p.x-cx)/(w/2),dy=(p.y-cy)/(h/2),angle=Math.atan2(dy,dx)+(rand(j+193*i)-.5)*.45;
    const depth=mod(rand(j*73+i*911+1)+phase*.24,1),reach=Math.sqrt(dx*dx+dy*dy)*.65+.35;
-   const radial=.05+depth*1.15,px=cx+Math.cos(angle)*w*.5*reach*radial,py=cy+Math.sin(angle)*h*.5*reach*radial;
+   const radial=.05+depth*1.15,starX=cx+Math.cos(angle)*w*.5*reach*radial,starY=cy+Math.sin(angle)*h*.5*reach*radial,px=p.x+(starX-p.x)*flow,py=p.y+(starY-p.y)*flow;
    const radius=Math.max(2,p.r*(.14+depth*1.22)*(.65+.65*flow));
-   c.globalAlpha=.22+depth*.78;c.fillStyle=s.mode==='original'?'#eff5ff':along(s,depth,phase*.1);
+   c.globalAlpha=.22+depth*.78;c.fillStyle=s.mode==='original'?mix(rgb(sh.ink),rgb('#eff5ff'),Math.min(1,flow*3)):along(s,depth,phase*.1);
    c.beginPath();c.arc(px,py,radius,0,Math.PI*2);c.fill();
    if(depth>.42&&flow>.2){c.strokeStyle=c.fillStyle;c.lineWidth=Math.max(1,radius*.65);c.beginPath();c.moveTo(px,py);c.lineTo(px-(px-cx)*flow*.15*depth,py-(py-cy)*flow*.15*depth);c.stroke()}
   }
