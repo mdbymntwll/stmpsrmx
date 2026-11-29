@@ -42,10 +42,8 @@ function verifySvg(text){
 }
 async function load(id,{signal,onStatus=()=>{}}={}){
  id=normalizeId(id);const errors=[];
- try{const svg=verifySvg(await request('https://stamps.abx.io/api/stamps/'+id+'?format=svg',{},signal));return {svg,via:'ABX SVG API',id}}
- catch(e){if(signal?.aborted)throw e;errors.push('API: '+e.message)}
  for(const url of RPC){
-  if(signal?.aborted)throw Error('Cancelled');onStatus('Trying read-only Base RPC…');
+  if(signal?.aborted)throw Error('Cancelled');onStatus('Reading original on-chain tokenURI from Base…');
   try{
    const json=JSON.parse(await request(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:COLLECTION,data:calldata(id)},'latest']})},signal));
    if(json.error)throw Error(json.error.message||'RPC error');
@@ -53,6 +51,9 @@ async function load(id,{signal,onStatus=()=>{}}={}){
    return {svg,via:'Base tokenURI',id};
   }catch(e){if(signal?.aborted)throw e;errors.push(new URL(url).hostname+': '+e.message)}
  }
+ onStatus('Base metadata unavailable; trying official ABX SVG API…');
+ try{const svg=verifySvg(await request('https://stamps.abx.io/api/stamps/'+id+'?format=svg',{},signal));return {svg,via:'ABX SVG API',id}}
+ catch(e){if(signal?.aborted)throw e;errors.push('API: '+e.message)}
  throw Error(errors.join(' | '));
 }
 const api={normalizeId,calldata,abiString,dataText,fromTokenURI,load};
