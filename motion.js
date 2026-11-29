@@ -12,6 +12,7 @@ function ease(current,target,dt){
    next[k]=Math.abs(v-b[k])<.025?b[k]:v;
   }
   if(b.speed===0)next.speed=0;
+  if(a.mode==='custom'&&b.mode==='custom')for(const k of ['a','b']){const old=parseInt(a[k].slice(1),16),goal=parseInt(b[k].slice(1),16);const channels=[16,8,0].map(n=>{const v=old>>n&255,t=goal>>n&255,d=t-v;return Math.abs(d)<=2?t:v+Math.sign(d)*Math.max(1,Math.round(Math.abs(d)*alpha))});next[k]='#'+channels.map(v=>v.toString(16).padStart(2,'0')).join('');}
   return next;
  });
 }
