@@ -55,7 +55,7 @@ async function load(raw,preset=null){
   if(ticket!==serial)return;
   await show(new Blob([result.svg],{type:'image/svg+xml'}),'ABX Stamp #'+id+' · '+result.via,ticket,id);
   if(ticket!==serial)return;
-  if(preset){Object.assign(state,preset.settings);protect=preset.protect;time=preset.time;paused=true;sync()}
+  if(preset){Object.assign(state,preset.settings);protect=preset.protect;time=preset.time;memory=preset.memory;original=preset.original;paused=true;sync()}
  }catch(e){if(ticket===serial)status('Could not retrieve #'+id+'. '+e.message+'. Download the original SVG and select it locally.')}
  finally{if(pending===ac)pending=null}
 }
@@ -110,10 +110,10 @@ function frame(now){
  }
  if(dirty){render();dirty=false}requestAnimationFrame(frame)
 }
-$('export').onclick=()=>{if(!ready)return;render();canvas.toBlob(blob=>{if(!blob){status('Could not export image.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='soliton-'+(stampId??'local')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png')};
+$('export').onclick=()=>{if(!ready)return;render();try{canvas.toBlob(blob=>{if(!blob){status('Could not export image.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='soliton-'+(stampId??'local')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png')}catch(e){status('Could not export this source: '+e.message)}};
 function shareURL(){
  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('stamp',stampId);
- for(const [k,v] of Object.entries(state))url.searchParams.set(k,String(v));url.searchParams.set('t',time.toFixed(3));
+ for(const [k,v] of Object.entries(state))url.searchParams.set(k,String(v));url.searchParams.set('t',time.toFixed(3));url.searchParams.set('m',memory.toFixed(5));if(original)url.searchParams.set('original','1');
  if(protect)url.searchParams.set('signal',protect.map(n=>n.toFixed(4)).join(','));
  return url.toString()
 }
@@ -123,7 +123,7 @@ function initialPreset(){
  if(!raw)return null;let id;try{id=SolitonSource.normalizeId(raw)}catch{return null}
  const settings={...defaults};for(const k of Object.keys(settings)){if(q.has(k)){const v=Number(q.get(k));if(Number.isFinite(v))settings[k]=Math.round(clamp(v,0,100))}}
  let p=null;if(q.has('signal')){const v=q.get('signal').split(',').map(Number);if(v.length===4&&v.every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&v[2]>0&&v[3]>0&&v[0]+v[2]<=1.0002&&v[1]+v[3]<=1.0002)p=v}
- const t=Number(q.get('t'));return {id,settings,protect:p,time:Number.isFinite(t)?clamp(t,0,1e7):0}
+ const t=Number(q.get('t'));return {id,settings,protect:p,time:Number.isFinite(t)?clamp(t,0,1e7):0,memory:clamp(Number(q.get('m'))||0,0,1),original:q.get('original')==='1'}
 }
 sync();requestAnimationFrame(frame);const preset=initialPreset();load(preset?.id||'505',preset);
 
