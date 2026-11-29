@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soliton / Source Study 007</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soliton / v0.1.0 Beta</title>
 <style>
 :root{color-scheme:dark;--ink:#e8e7df;--muted:#a2a29d;--accent:#8998ff}*{box-sizing:border-box}body{margin:0;background:#141414;color:var(--ink);font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}main{max-width:850px;margin:auto;padding:24px}header,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:.18em;margin:0}small,.muted{color:var(--muted)}header{border-bottom:1px solid #444;padding-bottom:16px}.bar{justify-content:flex-start;margin:18px 0}input,button{font:inherit;color:inherit;background:#242424;border:1px solid #666;border-radius:3px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input[type=number]{width:110px}#status{min-height:2.5em;color:#aab5ff}#stage{position:relative;display:grid;place-items:center;min-height:280px;background:#222;border:1px solid #454545;overflow:hidden;padding:20px}#stage img{display:block;max-width:100%;max-height:68vh;object-fit:contain}#picture{position:relative;overflow:hidden;line-height:0;max-width:100%;display:none}#wash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}#empty{text-align:center;color:#b9b9b3;padding:30px}#knobs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.control{background:#1d1d1d;border:1px solid #414141;padding:12px 6px;text-align:center}.dial{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;background:radial-gradient(circle,#343434 55%,#222 58%,#6d6d6d 60%,#262626 63%);position:relative;touch-action:none;cursor:ns-resize}.dial::after{content:'';position:absolute;top:7px;left:calc(50% - 2px);width:4px;height:15px;background:var(--accent);border-radius:3px;transform-origin:2px 28px;transform:rotate(var(--angle,-135deg))}.control label{font-size:11px;letter-spacing:.05em}.control output{display:block;color:var(--accent);font-size:19px}.control input{width:100%;padding:0;accent-color:var(--accent)}.actions{justify-content:flex-start}a{color:var(--accent)}footer{margin-top:22px;border-top:1px solid #444;padding-top:14px;font-size:12px}#file{max-width:100%;font-size:12px}@media(max-width:520px){main{padding:14px}#knobs{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}#stage{padding:10px}}
 
@@ -8,26 +8,26 @@
 #knobs{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}#palette{margin-top:6px}#target{max-width:100%}#targetNote{margin:4px 0 10px}.control[hidden]{display:none}#status{overflow-wrap:anywhere}#stage canvas{background:#FFFDF9}#exportNote{font-size:12px;color:var(--muted)}button:disabled,input:disabled,select:disabled{opacity:.5}#knobs .dial{touch-action:none}
  
 :root{--accent:#b3c2ff;--ink:#f1f0e9;--muted:#b1b1a9}body{background:#121212}main{max-width:1320px;padding:24px 32px}header{padding-bottom:20px}h1{font-size:30px;letter-spacing:.26em;font-weight:500}header small{font-size:10px;letter-spacing:.12em}#workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.85fr);gap:24px;align-items:start}#preview{min-width:0;position:sticky;top:12px}#stage{min-height:380px;background:radial-gradient(ellipse at center,#323232,#1e1e1e);border-color:#383838;border-radius:8px;padding:20px}#stage canvas{max-height:65vh;cursor:crosshair}#picture{box-shadow:0 12px 28px #0005}#editor{min-width:0;background:#191919;border:1px solid #373737;border-radius:8px;padding:18px}.sectionTitle{font-size:10px;letter-spacing:.18em;color:var(--muted);margin:0 0 10px;font-weight:600}.section{padding:16px 0;border-top:1px solid #383838}.section:first-child{border-top:0;padding-top:0}#blockMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}#blockMap button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:64px;padding:8px;font-size:10px;letter-spacing:.02em;border-color:#444;background:#252525;min-width:0}#blockMap button[aria-pressed=true]{border-color:var(--accent);background:#303647}#blockMap button span{font-size:12px;text-transform:capitalize}#blockMap button small{font-size:9px}.compact{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.compact button{font-size:12px;padding:8px 10px}#target{flex:1}#targetNote,#motionState{font-size:11px;margin:8px 0}#knobs{margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.control{border-color:#393939;border-radius:5px;background:#202020}.dial{width:60px;height:60px}.dial::after{transform-origin:2px 23px;height:12px}.control output{font-size:15px}.control label{font-size:10px}.control input{max-width:100%}#palette{padding:10px;gap:9px;margin:10px 0;border-color:#383838;border-radius:5px}#paletteNote{font-size:10px}#presetButtons{display:flex;flex-wrap:wrap;gap:6px}#presetButtons button{font-size:11px;padding:7px 9px}#random{background:#d7d9e1;color:#181818;border-color:#d7d9e1;font-weight:600}#savePreset,#applySaved,#deleteSaved{font-size:11px}#presetName{min-width:0;flex:1;width:100px;font-size:12px}#savedPresets{width:100%;font-size:12px;margin:7px 0}#status{min-height:0;font-size:11px;color:var(--muted);margin:8px 0}#mode{font-size:10px;margin:8px 0;letter-spacing:.04em}#exports{margin-top:12px}#exports button{flex:1;white-space:nowrap}#export{background:#eae9e2;color:#141414;border-color:#eae9e2}details{font-size:11px;color:var(--muted);margin:14px 0}summary{cursor:pointer}#preview:fullscreen{background:#171717;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}#preview:fullscreen #stage{width:100%;border:0;background:none;flex:1;min-height:0}#preview:fullscreen #stage canvas{max-height:80vh}#preview:fullscreen #status,#preview:fullscreen #mode,#preview:fullscreen #exports,#preview:fullscreen #exportNote{display:none}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:800px){main{padding:16px}#workspace{grid-template-columns:1fr;gap:16px}#preview{position:static}#stage{min-height:240px;padding:12px}#stage canvas{max-height:55vh}#editor{padding:12px}}@media(max-width:390px){#knobs{grid-template-columns:repeat(2,minmax(0,1fr))}#exports button{flex:1 1 40%}#stage{min-height:200px}}
-</style></head>
-<body><main><header><div><h1>SOLITON</h1><small>AN INSTRUMENT FOR PERSISTENCE</small></div><small>SOURCE STUDY / 007</small></header>
+#exportOptions{border:1px solid #383838;border-radius:6px;padding:12px;margin:10px 0}#exportOptions label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}#exportOptions .exportGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#exportOptions select{width:100%}#cancelExport[hidden]{display:none}#picture{position:relative}#selectionOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#preview:fullscreen #selectionOverlay{display:none}#preview:fullscreen #exportOptions{display:none}.intro{font-size:12px;color:var(--muted);max-width:760px;margin:12px 0 0}#betaNote{font-size:11px;color:var(--muted)}progress{width:100%;accent-color:var(--accent)}#exportProgress[hidden]{display:none}</style></head>
+<body><main><header><div><h1>SOLITON</h1><small>AN INSTRUMENT FOR PERSISTENCE</small></div><small>V0.1.0 / BETA</small></header><p class="intro">An instrument for persistence. Every Stamp holds its own arrangement of chaos, rhythm, resistance, possibility and stillness. Change the environment; the signal remains. Enter any claimed ABX Stamp ID to begin. No wallet or mint required.</p>
 <form id="loadForm" class="bar"><label for="stamp">STAMP ID</label><input id="stamp" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="78" value="505" required><button id="loadButton" type="submit">Load from ABX</button><a id="official" href="https://stamps.abx.io/stamps/505" target="_blank" rel="noopener noreferrer">Original ↗</a></form>
 <div id="workspace"><section id="preview" aria-label="Artwork preview"><p class="sectionTitle">01 / ARTWORK</p><p id="status" role="status" aria-live="polite">Waiting for artwork.</p>
-<div id="stage"><div id="empty">NO ARTWORK LOADED<br><small>Enter an authentic ABX Stamp number.</small></div><div id="picture"><canvas id="art" aria-label="Animated original Stamp artwork"></canvas></div></div>
+<div id="stage"><div id="empty">NO ARTWORK LOADED<br><small>Enter an authentic ABX Stamp number.</small></div><div id="picture"><canvas id="art" aria-label="Animated original Stamp artwork"></canvas><svg id="selectionOverlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g id="selectionTransform"><rect id="selectionRect" fill="none" stroke="#b3c2ff" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-dasharray="4 2"/></g></svg></div></div>
 <p id="mode" class="muted" role="status">MODE: NO SOURCE</p>
 <div class="compact" id="transport"><button id="original" aria-pressed="false">View original</button><button id="pause" aria-pressed="false">Pause</button><button id="fullscreen">Fullscreen</button></div>
 <p id="motionState" role="status"></p>
 <div class="compact" id="exports"><button id="export">Save PNG</button><button id="gif">Save GIF</button><button id="share">Share</button></div>
-<p id="exportNote">PNG: full artwork. GIF: approximately 3 seconds, 12 fps, up to 480 px, 256 colors.</p></section>
+<details id="exportOptions"><summary>Export settings</summary><div class="exportGrid"><label>PNG longest edge<select id="pngSize"><option>1600</option><option>2048</option><option>4096</option><option>1080</option></select></label><label>GIF longest edge<select id="gifSize"><option>480</option><option selected>720</option><option>1080</option></select></label><label>Duration (seconds)<select id="duration"><option>3</option><option selected>6</option><option>10</option></select></label><label>Frames / second<select id="fps"><option>12</option><option selected>15</option><option>24</option></select></label></div><label style="display:flex;flex-direction:row;align-items:center;margin-top:10px"><input type="checkbox" id="seamless" checked> Seamless loop (synchronizes block cycles)</label><p id="exportNote">Artwork only. GIF uses 256 colors; large combinations may be limited on mobile.</p></details><progress id="exportProgress" max="100" value="0" hidden></progress><button id="cancelExport" hidden>Cancel export</button><p id="betaNote">Public beta · feedback welcome. No artwork is uploaded or minted.</p></section>
 <section id="editor" aria-label="Composition editor"><div class="section"><p class="sectionTitle">02 / BLOCK SELECTOR</p><div id="blockMap" aria-label="Select individual blocks"></div><div class="compact"><label for="target">Edit</label><select id="target" disabled><option value="all">All six blocks</option></select><button id="lock" aria-pressed="false">Lock</button></div>
 <p id="targetNote" class="muted">Each block remembers its own settings. All edits affect only the control you change.</p>
 </div><div class="section"><p class="sectionTitle">03 / PARAMETERS</p><div id="knobs"></div>
 <div id="palette"><label for="colorMode">INK / COLOR</label><select id="colorMode"><option value="mixed" disabled>Mixed</option><option value="original">Original ink</option><option value="custom">Custom gradient</option><option value="spectrum">Spectrum</option></select><label for="colorA">Start <input type="color" id="colorA" value="#4058ff"></label><label for="colorB">End <input type="color" id="colorB" value="#ff7043"></label><div id="swatch" aria-hidden="true"></div><div id="paletteNote">Color travels along the squiggle's original path.</div></div>
-<div class="compact"><button id="reset">Reset selected</button><button id="undo">Undo composition</button></div></div>
+<div class="compact"><button id="reset">Reset selected</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="restoreOriginal">Restore original</button></div></div>
 <div class="section"><p class="sectionTitle">04 / COMPOSITION</p><div id="presetButtons"></div><div class="compact" style="margin-top:10px"><button id="random">Randomize</button><small>Presets and randomize respect locks and selected scope. Direct edits remain available.</small></div></div>
 <div class="section"><p class="sectionTitle">05 / MY PRESETS</p><div class="compact"><input id="presetName" maxlength="40" placeholder="Name composition" aria-label="Preset name"><button id="savePreset">Save preset</button></div><select id="savedPresets" aria-label="Saved compositions"><option value="">No saved presets</option></select><div class="compact"><button id="applySaved">Apply preset</button><button id="deleteSaved">Delete</button></div><small>Saved on this device, for this Stamp.</small></div></section></div>
 <details><summary>Source / block data</summary><pre id="data" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 <footer>Independent experiment by MNTWLL / Burv · after <a href="https://stamps.abx.io/" target="_blank" rel="noopener noreferrer">ABX Stamps by Art Blocks</a>. Not affiliated with or endorsed by Art Blocks. All edits and exports happen locally. No wallet or transactions.</footer></main>
-<script src="source.js?v=7"></script><script src="stamp-layout.js?v=7"></script><script src="chain-layout.js?v=7"></script><script src="block-state.js?v=7"></script><script src="gif-export.js?v=7"></script><script src="presets.js?v=7"></script>
+<script src="source.js?v=8"></script><script src="stamp-layout.js?v=8"></script><script src="chain-layout.js?v=8"></script><script src="block-state.js?v=8"></script><script src="gif-export.js?v=8"></script><script src="presets.js?v=8"></script><script src="motion.js?v=8"></script><script src="gif-quality.js?v=8"></script>
 <script>
 
 'use strict';
@@ -36,19 +36,21 @@ const paper='#FFFDF9', spectrum=['#ff365c','#ff9c28','#f9dc52','#39cc88','#36a8f
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mod=(v,n)=>((v%n)+n)%n;
 let blocks=S.create(), phases=Array(6).fill(0), memory=Array(6).fill(0), native=null, chain=null, stampId=null, target='all', original=false, paused=reduced(), ready=false, busy=false, last=performance.now(), serial=0,pending=null,dirty=true;
 const ui={}, P=SolitonPresets;
-let locks=Array(6).fill(false), history=[], library=[];
+let locks=Array(6).fill(false), history=[], future=[], library=[], live=S.create(), editGroup=null, canceled=false;
+const M=SolitonMotion;
 function storageKey(suffix){return S.localKey(stampId)+':'+suffix}
 function readExtra(id,suffix,fallback){try{return JSON.parse(localStorage.getItem(S.localKey(id)+':'+suffix))??fallback}catch{return fallback}}
 function writeExtra(suffix,data){if(stampId===null)return;try{localStorage.setItem(storageKey(suffix),JSON.stringify(data))}catch{status('Browser storage unavailable; changes are in this session only.')}}
-function remember(){history.push({blocks:blocks.map(b=>({...b})),phases:[...phases],memory:[...memory],original});if(history.length>30)history.shift()}
+function snapshot(){return {blocks:blocks.map(b=>({...b})),phases:[...phases],memory:[...memory],original}}
+function remember(){history.push(snapshot());future=[];editGroup=null;if(history.length>30)history.shift()}
 function selectTarget(value){if(!native||busy)return;target=value;$('target').value=value;sync()}
-function applyComposition(name){if(!native||busy)return;remember();const next=P.apply(blocks,native.blocks,locks,name,target);next.forEach((b,i)=>{if(b!==blocks[i]){phases[i]=0;memory[i]=0}});blocks=next.map(S.sanitize);original=false;persist();sync();status(name+' applied · locked blocks retained')}
+function applyComposition(name){if(!native||busy)return;remember();const next=P.apply(blocks,native.blocks,locks,name,target);blocks=next.map(S.sanitize);original=false;persist();sync();status(name+' applied · locked blocks retained')}
 function updateLibrary(){const list=$('savedPresets'),selected=list.value;list.replaceChildren(new Option(library.length?'Choose saved preset':'No saved presets',''));library.forEach((p,i)=>list.add(new Option(p.name,String(i))));if(Array.from(list.options).some(o=>o.value===selected))list.value=selected}
 for(const name of P.names){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>applyComposition(name);$('presetButtons').append(b)}
 
 function persist(){if(stampId===null||!native)return;try{localStorage.setItem(S.localKey(stampId),JSON.stringify(blocks))}catch{}}
 function saved(id){try{return JSON.parse(localStorage.getItem(S.localKey(id))||'null')}catch{return null}}
-function edit(k,v){if(busy||!native)return;blocks=S.edit(blocks,target,k,v);persist();sync()}
+function edit(k,v){if(busy||!native)return;const now=performance.now(),key=target+':'+k;if(!editGroup||editGroup.key!==key||now-editGroup.at>400){remember()}editGroup={key,at:now};blocks=S.edit(blocks,target,k,v);original=false;persist();sync()}
 for(const [key,[min,max]] of Object.entries(S.ranges)){
  const el=document.createElement('div');el.className='control';
  const dial=document.createElement('div');dial.className='dial';dial.setAttribute('aria-hidden','true');
@@ -85,7 +87,9 @@ function sync(){
  $('lock').textContent=target==='all'?(locked?'Unlock all':'Lock all'):(locked?'Unlock':'Lock');
  $('lock').setAttribute('aria-pressed',String(locked));
  for(const id of ['lock','random','savePreset','savedPresets','presetName'])$(id).disabled=busy||!native;
- $('undo').disabled=busy||!native||!history.length;
+ $('undo').disabled=busy||!native||!history.length;$('redo').disabled=busy||!native||!future.length;$('restoreOriginal').disabled=busy||!native;
+ for(const id of ['pngSize','gifSize','duration','fps','seamless'])$(id).disabled=busy;
+ const overlay=$('selectionOverlay');overlay.style.visibility=native&&!original&&target!=='all'&&!document.fullscreenElement?'visible':'hidden';if(native&&target!=='all'){const b=native.blocks[+target];overlay.setAttribute('viewBox','0 0 '+native.width+' '+native.height);$('selectionTransform').setAttribute('transform','rotate('+native.angle+' '+native.width/2+' '+native.height/2+')');for(const [k,v] of Object.entries({x:44+b.x/10,y:68+b.y/10,width:b.w/10,height:b.h/10}))$('selectionRect').setAttribute(k,v)}
  $('applySaved').disabled=$('deleteSaved').disabled=busy||!native||$('savedPresets').value==='';
  $('fullscreen').disabled=!ready||!$('preview').requestFullscreen;
  for(const b of $('presetButtons').children)b.disabled=busy||!native;
@@ -93,7 +97,7 @@ function sync(){
  dirty=true;
 }
 function status(s){$('status').textContent=s}
-function clearPicture(){locks=Array(6).fill(false);history=[];library=[];updateLibrary();$('blockMap').replaceChildren();ready=false;native=null;chain=null;stampId=null;target='all';blocks=S.create();phases=Array(6).fill(0);memory=Array(6).fill(0);$('target').replaceChildren(new Option('All six blocks','all'));$('mode').textContent='MODE: NO SOURCE';$('data').textContent='';$('picture').style.display='none';$('empty').style.display='block';sync()}
+function clearPicture(){locks=Array(6).fill(false);history=[];future=[];editGroup=null;library=[];updateLibrary();$('blockMap').replaceChildren();ready=false;native=null;chain=null;stampId=null;target='all';blocks=S.create();phases=Array(6).fill(0);memory=Array(6).fill(0);$('target').replaceChildren(new Option('All six blocks','all'));$('mode').textContent='MODE: NO SOURCE';$('data').textContent='';$('picture').style.display='none';$('empty').style.display='block';sync()}
 async function image(svg){const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));try{const im=new Image();im.src=url;await im.decode();return im}finally{URL.revokeObjectURL(url)}}
 function prepare(layout){
  for(const s of layout.shapes){
@@ -120,7 +124,7 @@ async function load(raw,preset=null){
   sc.drawImage(im,0,0,source.width,source.height);native=layout;
   if(native){flat.width=canvas.width;flat.height=canvas.height;fc.drawImage(flatImage,0,0,flat.width,flat.height)}
   stampId=id;ready=true;original=!!preset?.original;paused=preset?.paused??reduced();
-  blocks=S.create(preset?.blocks??saved(id));const l=readExtra(id,'locks',[]);locks=Array.from({length:6},(_,i)=>l?.[i]===true);const lib=readExtra(id,'presets',[]);library=Array.isArray(lib)?lib.filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.blocks)&&p.blocks.length===6).slice(0,30):[];updateLibrary();phases=preset?.phases??Array(6).fill(0);memory=preset?.memory??Array(6).fill(0);
+  blocks=S.create(preset?.blocks??saved(id));live=S.create(blocks);const l=readExtra(id,'locks',[]);locks=Array.from({length:6},(_,i)=>l?.[i]===true);const lib=readExtra(id,'presets',[]);library=Array.isArray(lib)?lib.filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.blocks)&&p.blocks.length===6).slice(0,30):[];updateLibrary();phases=preset?.phases??Array(6).fill(0);memory=preset?.memory??Array(6).fill(0);
   target=native&&/^[0-5]$/.test(preset?.target||'')?preset.target:'all';
   $('picture').style.display='block';$('empty').style.display='none';canvas.setAttribute('aria-label','ABX Stamp #'+id);
   if(native){
@@ -141,13 +145,16 @@ $('loadForm').onsubmit=e=>{e.preventDefault();load($('stamp').value)};
 $('target').onchange=()=>selectTarget($('target').value);
  $('lock').onclick=()=>{if(!native||busy)return;locks=P.toggle(locks,target);writeExtra('locks',locks);sync()};
  $('random').onclick=()=>applyComposition('Randomize');
- $('undo').onclick=()=>{const prev=history.pop();if(!prev||busy)return;({blocks,phases,memory,original}=prev);persist();sync();status('Previous composition restored')};
+ function restore(snap){({blocks,phases,memory,original}=snap);live=S.create(blocks);editGroup=null;persist();sync()}
+ $('undo').onclick=()=>{if(busy||!history.length)return;future.push(snapshot());restore(history.pop());status('Previous edit restored')};
+ $('redo').onclick=()=>{if(busy||!future.length)return;history.push(snapshot());restore(future.pop());status('Edit restored')};
+ $('restoreOriginal').onclick=()=>{if(!native||busy)return;remember();blocks=S.create(Array.from({length:6},()=>({flow:0,speed:0,noise:0,rotation:0,darkness:50,mode:'original'})));live=S.create(blocks);memory=Array(6).fill(0);phases=Array(6).fill(0);original=true;persist();sync();status('Original restored · undo available')};
  $('savedPresets').onchange=sync;
  $('savePreset').onclick=()=>{if(!native||busy)return;const name=$('presetName').value.trim();if(!name){status('Enter a preset name.');$('presetName').focus();return}if(library.length>=30&&!library.some(p=>p.name===name)){status('Maximum 30 presets per Stamp. Delete one first.');return}if(library.some(p=>p.name===name)){status('Name already exists. Choose a new name.');return}library.push({name,blocks:blocks.map(b=>({...b}))});writeExtra('presets',library);updateLibrary();$('savedPresets').value=String(library.length-1);$('presetName').value='';sync();status('Preset saved: '+name)};
- $('applySaved').onclick=()=>{if($('savedPresets').value==='')return;const p=library[+$('savedPresets').value];if(!p||!native||busy)return;remember();const next=S.create(p.blocks);blocks=blocks.map((b,i)=>{if(locks[i]||(target!=='all'&&target!==String(i)))return b;phases[i]=0;memory[i]=0;return next[i]});original=false;persist();sync();status('Preset applied: '+p.name)};
+ $('applySaved').onclick=()=>{if($('savedPresets').value==='')return;const p=library[+$('savedPresets').value];if(!p||!native||busy)return;remember();const next=S.create(p.blocks);blocks=blocks.map((b,i)=>{if(locks[i]||(target!=='all'&&target!==String(i)))return b;return next[i]});original=false;persist();sync();status('Preset applied: '+p.name)};
  $('deleteSaved').onclick=()=>{if($('savedPresets').value==='')return;const i=+$('savedPresets').value;if(!library[i]||busy)return;library.splice(i,1);writeExtra('presets',library);$('savedPresets').value='';updateLibrary();sync()};
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('preview').requestFullscreen()}catch(e){status('Fullscreen unavailable: '+e.message)}};
- document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
+ document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen';sync()});
  canvas.addEventListener('click',e=>{if(!native||busy)return;const r=canvas.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*native.width-native.width/2,dy=(e.clientY-r.top)/r.height*native.height-native.height/2,a=-native.angle*Math.PI/180;
  const x=(dx*Math.cos(a)-dy*Math.sin(a)+native.width/2-44)*10,y=(dx*Math.sin(a)+dy*Math.cos(a)+native.height/2-68)*10;
  const i=native.blocks.findIndex(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);if(i>=0)selectTarget(String(i))});
@@ -164,7 +171,7 @@ function mix(a,b,t){return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',
 function along(s,u,phase){
  const palette=stops(s).map(rgb);
  // Reflect the palette rather than introducing a hard seam at the wrap.
- const pos=mod(u-phase*.16,2),t=pos<=1?pos:2-pos,k=t*(palette.length-1),i=Math.min(palette.length-2,Math.floor(k));
+ const pos=mod(u-phase/Math.PI,2),t=pos<=1?pos:2-pos,k=t*(palette.length-1),i=Math.min(palette.length-2,Math.floor(k));
  return mix(palette[i],palette[i+1],k-i);
 }
 function ink(c,b,s,base){
@@ -175,10 +182,10 @@ function ink(c,b,s,base){
 function rand(n){let a=Math.imul(n|0,0x45d9f3b);a=Math.imul(a^(a>>>16),0x45d9f3b);return ((a^(a>>>16))>>>0)/4294967296}
 function noise(c,b,s,phase,i){
  if(!s.noise)return;
- const {x,y,w,h}=b,step=Math.max(12,Math.min(w,h)/24),strength=s.noise/100;
- const tick=Math.floor(phase*5),t=mod(phase*5,1),smooth=t*t*(3-2*t);
+ const {x,y,w,h}=b,step=Math.max(6,Math.min(w,h)/45),strength=s.noise/100;
+ const [tick,next,smooth]=M.grain(phase);
  for(let row=0,yy=y;yy<y+h;yy+=step,row++)for(let col=0,xx=x;xx<x+w;xx+=step,col++){
-  const n=(i+1)*99991+row*193+col*89, a=rand(n+tick*7919),z=rand(n+(tick+1)*7919),v=a+(z-a)*smooth;
+  const n=(i+1)*99991+row*193+col*89, a=rand(n+tick*7919),z=rand(n+next*7919),v=a+(z-a)*smooth;
   if(v>.42){c.fillStyle='rgba(255,253,249,'+((v-.42)*strength*.82)+')';c.fillRect(xx,yy,step*.72,step*.72)}
   else if(v<.32){c.fillStyle='rgba(0,0,0,'+((.32-v)*strength*.85)+')';c.fillRect(xx,yy,step*.9,step*.9)}
  }
@@ -196,7 +203,7 @@ function drawSignal(c,b,sh,s,phase){
    for(let k=0;k<n;k++){
     const t=k/n,t2=(k+1)/n;const x=a[0]+(z[0]-a[0])*t,y=a[1]+(z[1]-a[1])*t,xx=a[0]+(z[0]-a[0])*t2,yy=a[1]+(z[1]-a[1])*t2;
     const u=(sh.lengths[j-1]+len*(t+t2)/2)/sh.total;
-    c.strokeStyle=along(s,u,phase*flow);c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();
+    c.strokeStyle=along(s,u,flow>0?phase:0);c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();
    }
   }
  }
@@ -213,7 +220,7 @@ function drawLines(c,b,sh,s,phase,residue){
  for(const [x0,y0,x1,y1] of sh.segments){
   for(let j=0;j<=32;j++){
    const t=j/32,px=x0+(x1-x0)*t,py=y0+(y1-y0)*t,u=(px-x)/w,v=(py-y)/h;
-   const yy=py+amp*(.76*Math.sin(u*Math.PI*2-phase*3.1+v*1.2)+.24*Math.sin(phase*2.08+v*Math.PI));
+   const yy=py+amp*(.76*Math.sin(u*Math.PI*2-phase*3+v*1.2)+.24*Math.sin(phase*2+v*Math.PI));
    if(j===0)c.moveTo(px,yy);else c.lineTo(px,yy);
   }
  }
@@ -231,10 +238,10 @@ function drawDots(c,b,sh,s,phase,i){
   const cx=x+w/2,cy=y+h/2;
   for(const [j,p] of sh.dots.entries()){
    const dx=(p.x-cx)/(w/2),dy=(p.y-cy)/(h/2),angle=Math.atan2(dy,dx)+(rand(j+193*i)-.5)*.45;
-   const depth=mod(rand(j*73+i*911+1)+phase*.24,1),reach=Math.sqrt(dx*dx+dy*dy)*.65+.35;
-   const radial=.05+depth*1.15,starX=cx+Math.cos(angle)*w*.5*reach*radial,starY=cy+Math.sin(angle)*h*.5*reach*radial,px=p.x+(starX-p.x)*flow,py=p.y+(starY-p.y)*flow;
+   const depth=mod(rand(j*73+i*911+1)+phase/M.TAU,1),reach=Math.sqrt(dx*dx+dy*dy)*.65+.35;
+   const radial=.02+depth*depth*1.45,starX=cx+Math.cos(angle)*w*.5*reach*radial,starY=cy+Math.sin(angle)*h*.5*reach*radial,px=p.x+(starX-p.x)*flow,py=p.y+(starY-p.y)*flow;
    const radius=Math.max(2,p.r*(.14+depth*1.22)*(.65+.65*flow));
-   c.globalAlpha=.22+depth*.78;c.fillStyle=s.mode==='original'?mix(rgb(sh.ink),rgb('#eff5ff'),Math.min(1,flow*3)):along(s,depth,phase*.1);
+   c.globalAlpha=(.22+depth*.78)*M.star(depth);c.fillStyle=s.mode==='original'?mix(rgb(sh.ink),rgb('#eff5ff'),Math.min(1,flow*3)):along(s,depth,phase);
    c.beginPath();c.arc(px,py,radius,0,Math.PI*2);c.fill();
    if(depth>.42&&flow>.2){c.strokeStyle=c.fillStyle;c.lineWidth=Math.max(1,radius*.65);c.beginPath();c.moveTo(px,py);c.lineTo(px-(px-cx)*flow*.15*depth,py-(py-cy)*flow*.15*depth);c.stroke()}
   }
@@ -262,33 +269,49 @@ function renderTo(c,w,h,config=blocks,ts=phases,res=memory,showOriginal=original
  c.restore();
 }
 function advance(ts,res,config,dt){
- for(let i=0;i<6;i++){const tick=dt*S.speed(config[i]);ts[i]+=tick;const goal=Math.max(0,(config[i].flow-65)/35);res[i]+=(goal-res[i])*Math.min(1,tick*.7)}
+ for(let i=0;i<6;i++){const tick=dt*S.speed(config[i]);ts[i]=M.wrap(ts[i]+tick,M.TAU);const goal=Math.max(0,(config[i].flow-65)/35);res[i]+=(goal-res[i])*Math.min(1,tick*.7)}
 }
 function frame(now){
  const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
- if(ready&&native&&!busy&&!paused&&!original&&blocks.some(s=>s.speed>0)){advance(phases,memory,blocks,dt);dirty=true}
- if(dirty){renderTo(ctx,canvas.width,canvas.height);dirty=false}requestAnimationFrame(frame);
+ if(ready&&native&&!busy){
+  const before=live;live=reduced()||paused||original?S.create(blocks):M.ease(live,blocks,dt);
+  if(!paused&&!original&&live.some(s=>s.speed>0)){advance(phases,memory,live,dt);dirty=true}
+  if(live.some((s,i)=>Object.keys(s).some(k=>s[k]!==before[i]?.[k])))dirty=true;
+ }
+ if(dirty){renderTo(ctx,canvas.width,canvas.height,live,phases,memory);dirty=false}requestAnimationFrame(frame);
 }
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
-$('export').onclick=()=>{if(!ready||busy)return;renderTo(ctx,canvas.width,canvas.height);try{canvas.toBlob(b=>{if(b)download(b,'soliton-'+stampId+'.png');else status('PNG export failed')},'image/png')}catch(e){status('PNG export failed: '+e.message)}};
+function sized(edge){const out=document.createElement('canvas'),ratio=edge/Math.max(canvas.width,canvas.height);out.width=Math.max(1,Math.round(canvas.width*ratio));out.height=Math.max(1,Math.round(canvas.height*ratio));return out}
+$('export').onclick=()=>{
+ if(!ready||busy)return;const id=stampId,out=sized(+$('pngSize').value),c=out.getContext('2d');
+ try{renderTo(c,out.width,out.height,blocks,phases,memory,original);out.toBlob(b=>{if(b){download(b,'soliton-'+id+'-'+Math.max(out.width,out.height)+'.png');status('PNG saved')}else status('PNG export failed')},'image/png')}catch(e){status('PNG export failed: '+e.message)}
+};
+$('cancelExport').onclick=()=>{canceled=true;status('Canceling export…')};
 $('gif').onclick=async()=>{
- if(!native||busy)return;busy=true;sync();
- const id=stampId,config=blocks.map(b=>({...b})),ts=[...phases],res=[...memory],out=document.createElement('canvas'),scale=480/Math.max(canvas.width,canvas.height);
- out.width=Math.max(1,Math.round(canvas.width*scale));out.height=Math.max(1,Math.round(canvas.height*scale));
- const c=out.getContext('2d',{willReadFrequently:true}),fps=12,frames=36;
+ if(!native||busy)return;
+ let plan;try{plan=M.exportPlan(+$('gifSize').value,+$('duration').value,+$('fps').value)}catch(e){status(e.message);return}
+ busy=true;canceled=false;sync();$('exportProgress').hidden=false;$('exportProgress').value=0;$('cancelExport').hidden=false;
+ const id=stampId,config=S.create(blocks),start=[...phases],ts=[...phases],res=[...memory],out=sized(plan.edge),loop=$('seamless').checked,cycles=M.loopPlan(config,plan.duration);
+ const c=out.getContext('2d',{willReadFrequently:true});
  try{
-  const encoder=SolitonGif.create(out.width,out.height,100/fps);
-  for(let i=0;i<frames;i++){
-   renderTo(c,out.width,out.height,config,ts,res,false);encoder.add(c.getImageData(0,0,out.width,out.height).data);advance(ts,res,config,1/fps);
-   if(i%3===0){status('Encoding GIF · '+Math.round((i+1)/frames*100)+'%');await new Promise(resolve=>setTimeout(resolve,0))}
+  const encoder=SolitonGifQuality.create(out.width,out.height);
+  for(let i=0;i<plan.frames;i++){
+   if(canceled)throw Error('Export canceled');
+   const ps=loop?M.loopPhases(start,cycles,i/plan.frames):ts;
+   renderTo(c,out.width,out.height,config,ps,res,false);
+   encoder.add(c.getImageData(0,0,out.width,out.height).data,Math.round((i+1)*100/plan.fps)-Math.round(i*100/plan.fps));
+   if(!loop)advance(ts,res,config,1/plan.fps);
+   $('exportProgress').value=(i+1)/plan.frames*100;
+   if(i%2===0){status('Encoding GIF · '+Math.round((i+1)/plan.frames*100)+'%');await new Promise(resolve=>setTimeout(resolve,0))}
   }
-  download(encoder.finish(),'soliton-'+id+'.gif');status('GIF saved · 36 frames');
- }catch(e){status('GIF export failed: '+e.message)}finally{busy=false;sync()}
+  if(canceled)throw Error('Export canceled');
+  download(encoder.finish(),'soliton-'+id+(loop?'-loop':'')+'.gif');status('GIF saved · '+plan.frames+' frames'+(loop?' · synchronized cycles':''));
+ }catch(e){status(e.message==='Export canceled'?e.message:'GIF export failed: '+e.message)}finally{busy=false;$('exportProgress').hidden=true;$('cancelExport').hidden=true;sync()}
 };
 function shareURL(){
  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('stamp',stampId);
  url.searchParams.set('blocks',JSON.stringify(blocks));url.searchParams.set('phases',JSON.stringify(phases.map(v=>+v.toFixed(4))));url.searchParams.set('memory',JSON.stringify(memory.map(v=>+v.toFixed(5))));
- url.searchParams.set('paused','1');if(original)url.searchParams.set('original','1');if(target!=='all')url.searchParams.set('target',target);return url.toString();
+ url.searchParams.set('paused','1');url.searchParams.set('v','beta');if(original)url.searchParams.set('original','1');if(target!=='all')url.searchParams.set('target',target);return url.toString();
 }
 $('share').onclick=async()=>{if(!native||busy)return;const url=shareURL();try{await navigator.clipboard.writeText(url);status('Share link copied · all six block settings included')}catch{prompt('Copy this share link:',url)}};
 function initialPreset(){
